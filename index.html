@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東京箱根行程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+/* VOICE a cheerful Japanese picture book for two travellers, simple and friendly
+   IDEA a hand-drawn picture-book travel diary: thick ink outlines, flat crayon colours, rounded pages
+   PICTURE the opening spread: Mt Fuji, Tokyo Tower, a torii in the lake, a pirate ship and the Enoden tram, softly moving
+   COLOUR washi white #FFFCF6, ink #3E3A39 outlines, coral #F2A497, yamabuki #F6D27A, mizu #A8D3E6, wakatake #B9DAA5; light only
+   TYPE Huninn for everything
+   LAYOUT phone first: fixed top menu, hero picture with countdown, flight tickets, day switcher with timeline, to-do, hotels; two columns from 900px */
+:root{color-scheme:light;--bg:#FFFCF6;--ink:#3E3A39;--mute:#6E6866;--coral:#F2A497;--yama:#F6D27A;--mizu:#A8D3E6;--take:#B9DAA5;--white:#FFFFFF}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:136px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Huninn","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.box{background:var(--white);border:3px solid var(--ink);border-radius:24px}
+svg .o{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+/* top menu */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.brand{font-size:19px;white-space:nowrap;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand svg{width:30px;height:30px;flex:none}
+.bs{display:none}
+@media(max-width:760px){.bl{display:none}.bs{display:inline}}
+@media(max-width:380px){.lang::before{display:none}.lang button{padding:2px 7px}.brand{font-size:16px}}
+.menu{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu button{background:var(--white);border:3px solid var(--ink);border-radius:999px;padding:4px 14px;min-height:44px;font-size:15px;white-space:nowrap}
+.menu button:hover{background:var(--yama)}
+.lang{display:flex;flex:none;align-items:center;gap:2px;padding:3px;border:2px dashed var(--ink);border-radius:14px;background:var(--bg)}
+.lang::before{content:"";width:20px;height:20px;margin:0 3px 0 4px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233E3A39' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19'/%3E%3C/svg%3E")}
+.lang button{border:0;border-radius:10px;background:transparent;padding:2px 9px;min-height:36px;font-size:13.5px;color:var(--mute)}
+.lang button:hover{background:#F3EDE4}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:8px}.brand{font-size:17px}.menu{order:3;width:100%}}
+main{padding-top:84px}
+@media(max-width:760px){main{padding-top:126px}}
+section{padding:28px 0}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0 0 16px;font-weight:400;display:flex;align-items:center;gap:10px}
+h2 .dot{width:18px;height:18px;border:3px solid var(--ink);border-radius:50%;flex:none}
+/* hero */
+.hero{display:grid;gap:18px}
+.scene{overflow:hidden;padding:0;background:var(--mizu)}
+.scene svg{display:block;width:100%;height:auto}
+.who{display:inline-block;margin:0 0 10px!important;background:var(--coral);border:3px solid var(--ink);border-radius:999px;padding:2px 14px;color:var(--ink)!important;font-size:15px!important}
+.who::before{content:"♡ "}
+.hero-text h1{font-size:clamp(34px,8vw,54px);line-height:1.1;margin:0;font-weight:400}
+.hero-text p{margin:8px 0 0;color:var(--mute);font-size:16px}
+.count{padding:16px 18px;margin-top:16px;background:var(--yama)}
+.count .lb{font-size:16px}
+.count .nums{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.count .n{background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:6px 12px;text-align:center;min-width:74px}
+.count .n b{display:block;font-size:clamp(30px,8vw,40px);font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
+.count .n span{font-size:14px}
+.count small{display:block;margin-top:8px;font-size:14px}
+@media(min-width:900px){.hero{grid-template-columns:1.35fr 1fr;align-items:center}}
+/* flights */
+.flights{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.fcol{display:grid;gap:10px;align-content:start}
+.fcol h3{margin:0;font-size:16px;font-weight:400;display:flex;align-items:center;gap:6px}
+.fcol h3 i{width:14px;height:14px;border:3px solid var(--ink);border-radius:4px}
+.ticket{padding:0;overflow:hidden;border-radius:18px}
+.ticket .hd{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:5px 10px;border-bottom:3px dashed var(--ink);font-size:13.5px;white-space:nowrap}
+.ticket.out .hd{background:var(--coral)}.ticket.ret .hd{background:var(--mizu)}
+.fno{background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:0 7px;font-size:12.5px}
+.ticket .bd{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);align-items:center;gap:2px;padding:8px 9px 2px}
+.port.r{text-align:right}
+.port .c{font-size:20px;line-height:1.1}
+.port .t{font-size:15px;font-variant-numeric:tabular-nums}
+.port .d{font-size:11.5px;line-height:1.25;color:var(--mute)}
+.port .t sup{font-size:10px;margin-left:1px}
+.plane{width:14px;height:14px}
+.ticket .ft{padding:2px 10px 7px;font-size:12.5px;color:var(--mute)}
+.ticket .ft b{color:var(--ink);font-weight:400}
+.stopnote{grid-column:1/-1;font-size:14px;color:var(--mute);text-align:center}
+@media(min-width:760px){.ticket .hd{font-size:15px;padding:7px 14px}.ticket .bd{padding:10px 14px 2px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.plane{width:28px;height:28px}.port .c{font-size:26px}.port .t{font-size:18px}.port .d{font-size:13px}.ticket .ft{padding:2px 14px 10px;font-size:13.5px}}
+/* days */
+.dbar{position:sticky;top:63px;z-index:10;background:var(--bg);padding:10px 0;margin-bottom:8px}
+@media(max-width:760px){.dbar{top:114px}}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.date{flex:none;scroll-snap-align:start;background:var(--white);border:3px solid var(--ink);border-radius:20px;padding:6px 14px;min-width:78px;min-height:58px;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.date small{font-size:13px;color:var(--mute)}
+.date b{font-weight:400;font-size:17px}
+.date[aria-current=true]{background:var(--coral);transform:translateY(-3px)}
+.date[aria-current=true] small{color:var(--ink)}
+.dayhead{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;padding:14px 18px;margin-bottom:14px}
+.dayhead .k{font-size:15px;color:var(--mute)}
+.dayhead h3{font-size:clamp(22px,5vw,28px);line-height:1.3;margin:2px 0 0;font-weight:400}
+.dayhead svg{width:150px;height:96px}
+@media(max-width:420px){.dayhead{grid-template-columns:minmax(0,1fr) 104px}.dayhead svg{width:104px;height:68px}}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--white);border:3px solid var(--ink);border-radius:999px;padding:2px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--take)}
+.dgrid{display:grid;gap:18px}
+@media(min-width:900px){.dgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:160px}}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:3px dashed var(--ink)}
+.tl li{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding-bottom:12px}
+.tl li[hidden]{display:none}
+.tm{width:58px;height:34px;border:3px solid var(--ink);border-radius:999px;background:var(--white);display:grid;place-items:center;font-size:14.5px;font-variant-numeric:tabular-nums;position:relative;z-index:1;margin-top:8px}
+.it{padding:10px 14px 12px;border-radius:20px}
+.k-see .tm{background:var(--coral)}.k-eat .tm{background:var(--yama)}.k-cafe .tm{background:var(--take)}.k-stay .tm{background:var(--mizu)}
+.tag{display:inline-block;font-size:13px;border:2px solid var(--ink);border-radius:8px;padding:0 7px;margin-right:6px;vertical-align:2px;background:var(--white)}
+.k-see .tag{background:var(--coral)}.k-eat .tag{background:var(--yama)}.k-cafe .tag{background:var(--take)}.k-stay .tag{background:var(--mizu)}
+.must{display:inline-block;font-size:13px;background:var(--ink);color:var(--yama);border-radius:8px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.it h4{display:inline;font-size:17px;font-weight:400;margin:0}
+.it p{margin:4px 0 0;color:var(--mute);font-size:15.5px;line-height:1.65}
+.rt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rt span{font-size:13.5px;border:2px solid var(--ink);border-radius:10px;padding:1px 9px;background:var(--white)}
+.m-rail{background:var(--yama)!important}.m-sub{background:var(--mizu)!important}.m-mtn{background:var(--take)!important}.m-air{background:var(--coral)!important}
+.map{display:inline-block;font-size:13.5px;border:2px solid var(--ink);border-radius:999px;padding:0 9px;margin-left:6px;text-decoration:none;background:var(--bg);vertical-align:2px;white-space:nowrap}
+.side{display:grid;gap:14px}
+.panel{padding:14px 18px}
+.panel h5{font-size:18px;font-weight:400;margin:0 0 6px}
+.meal{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;padding:7px 0;border-top:2px dashed #D9D3CC;font-size:15.5px}
+.meal:first-of-type{border-top:0}
+.meal b{font-weight:400;background:var(--yama);border:2px solid var(--ink);border-radius:8px;text-align:center;font-size:13.5px;height:fit-content;padding:1px 0}
+.meal small{display:block;color:var(--mute);font-size:14px}
+.panel ul{margin:0;padding-left:1.2em;font-size:15.5px}
+.panel li+li{margin-top:4px}
+.bounce{animation:bounce .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce{0%{transform:translateY(18px) scale(.97);opacity:0}60%{transform:translateY(-6px) scale(1.01);opacity:1}100%{transform:none}}
+/* todo */
+.todo{padding:6px 18px}
+.prog{height:16px;border:3px solid var(--ink);border-radius:999px;background:var(--white);overflow:hidden;margin:0 0 14px}
+.prog i{display:block;height:100%;background:var(--take);border-right:3px solid var(--ink);transition:width .3s}
+.check{list-style:none;margin:0;padding:0}
+.check li+li{border-top:2px dashed #D9D3CC}
+.check label{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;cursor:pointer;min-height:52px}
+.check input{appearance:none;width:28px;height:28px;border:3px solid var(--ink);border-radius:9px;background:var(--white);margin:0;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--take)}
+.check input:checked::after{content:"";width:8px;height:14px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.check input:checked~span{text-decoration:line-through;color:var(--mute)}
+.check small{display:block;color:var(--mute);font-size:14px}
+.when{font-size:13px;background:var(--mizu);border:2px solid var(--ink);border-radius:8px;padding:0 7px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+/* stay */
+.stays{display:grid;gap:14px}
+@media(min-width:760px){.stays{grid-template-columns:1fr 1fr}}
+.hotel{padding:0;overflow:hidden}
+.hotel .hd{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:3px solid var(--ink)}
+.hotel:nth-child(1) .hd{background:var(--mizu)}.hotel:nth-child(2) .hd{background:var(--take)}
+.hotel .hd svg{width:56px;height:56px;flex:none}
+.hotel .hd b{font-weight:400;font-size:19px;line-height:1.3}
+.hotel .hd small{display:block;font-size:14px}
+.hotel dl{margin:0;padding:10px 18px 16px;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:6px 10px;font-size:15.5px}
+.hotel dt{color:var(--mute)}
+.hotel dd{margin:0}
+footer{padding:24px 0 40px;font-size:14px;color:var(--mute);text-align:center}
+/* motion */
+.float{animation:float 4s ease-in-out infinite}
+.drift{animation:drift 18s linear infinite}
+.drift2{animation:drift 26s linear infinite}
+.rock{animation:rock 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.spin{animation:spin 24s linear infinite;transform-box:fill-box;transform-origin:center}
+.bob{animation:bob 1.6s ease-in-out infinite}
+.wave{animation:wave 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(440px)}}
+@keyframes rock{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes wave{50%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="o" d="M4 34 L16 12 Q20 8 24 12 L36 34 Z" fill="#A8D3E6"/><path class="o" d="M12.5 19 L16 12 Q20 8 24 12 L27.5 19 Q24 21.5 22 19 Q20 22 18 19 Q16 21.5 12.5 19Z" fill="#fff"/></svg><span class="bl" data-i="brand"></span><span class="bs">Mori &amp; Eugene</span></div>
+    <nav class="menu" aria-label="menu"><button data-go="home" data-i="nHome"></button><button data-go="flights" data-i="nFlights"></button><button data-go="days" data-i="nDays"></button><button data-go="todo" data-i="nTodo"></button><button data-go="stay" data-i="nStay"></button></nav>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="zh">繁中</button><button data-lang="en">EN</button><button data-lang="yue">廣東話</button></div>
+  </div>
+</header>
+<main>
+<section id="home"><div class="wrap hero">
+  <div class="box scene" aria-hidden="true">
+  <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="250" fill="#A8D3E6"/>
+    <g class="spin"><g class="o" fill="#F6D27A"><circle cx="338" cy="50" r="20"/></g><g stroke="#3E3A39" stroke-width="3" stroke-linecap="round"><line x1="338" y1="18" x2="338" y2="10"/><line x1="338" y1="82" x2="338" y2="90"/><line x1="306" y1="50" x2="298" y2="50"/><line x1="370" y1="50" x2="378" y2="50"/><line x1="315" y1="27" x2="309" y2="21"/><line x1="361" y1="73" x2="367" y2="79"/><line x1="361" y1="27" x2="367" y2="21"/><line x1="315" y1="73" x2="309" y2="79"/></g></g>
+    <g class="drift"><path class="o" fill="#fff" d="M20 52 q0-14 15-14 q4-10 16-8 q12-6 20 6 q12 0 12 12 q0 8-10 8 h-46 q-7 0-7-4z"/></g>
+    <g class="drift2"><path class="o" fill="#fff" d="M-60 88 q0-11 12-11 q3-8 13-6 q10-5 16 5 q10 0 10 9 q0 7-8 7 h-37 q-6 0-6-4z"/></g>
+    <path class="o" fill="#fff" d="M150 150 L200 70 Q208 62 216 70 L266 150 Z" style="fill:#EAF5FA"/>
+    <path class="o" fill="#fff" d="M182 100 L200 70 Q208 62 216 70 L234 100 Q226 106 220 99 Q214 108 208 99 Q202 108 196 99 Q190 106 182 100 Z"/>
+    <path class="o" fill="#B9DAA5" d="M-4 170 Q60 128 130 156 Q200 126 270 152 Q340 126 404 160 V254 H-4 Z"/>
+    <g class="float"><g class="o"><path fill="#F2A497" d="M78 168 L92 58 L106 168 Z"/><rect x="83" y="96" width="18" height="7" fill="#fff"/><rect x="80" y="126" width="24" height="7" fill="#fff"/><rect x="77" y="150" width="30" height="7" fill="#fff"/><line x1="92" y1="58" x2="92" y2="44"/></g><rect x="86" y="108" width="12" height="14" rx="3" class="o" fill="#F6D27A"/></g>
+    <path class="o" fill="#A8D3E6" d="M150 178 Q240 160 330 176 Q360 186 340 200 Q250 214 160 202 Q132 192 150 178 Z"/>
+    <g class="wave" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"><path d="M190 190 q8-5 16 0"/><path d="M262 194 q8-5 16 0"/></g>
+    <g class="o" fill="#F2A497"><rect x="300" y="150" width="7" height="34"/><rect x="326" y="150" width="7" height="34"/><rect x="292" y="146" width="49" height="7"/><path d="M286 138 Q316 132 347 138 L347 145 L286 145 Z"/><rect x="298" y="160" width="37" height="5"/></g>
+    <g class="rock"><g class="o"><path fill="#F6D27A" d="M206 186 L264 186 L256 198 L214 198 Z"/><line x1="235" y1="186" x2="235" y2="152"/><path fill="#fff" d="M237 154 L258 170 L237 176 Z"/><path fill="#F2A497" d="M233 156 L218 172 L233 176 Z"/></g></g>
+    <path class="o" fill="none" d="M-4 226 H404"/>
+    <g class="bob"><g class="o"><rect x="22" y="196" width="112" height="26" rx="8" fill="#B9DAA5"/><rect x="22" y="196" width="112" height="12" rx="6" fill="#F6D27A"/><rect x="34" y="200" width="16" height="10" rx="3" fill="#fff"/><rect x="58" y="200" width="16" height="10" rx="3" fill="#fff"/><rect x="82" y="200" width="16" height="10" rx="3" fill="#fff"/><rect x="106" y="200" width="16" height="10" rx="3" fill="#fff"/><line x1="78" y1="196" x2="78" y2="184"/><line x1="68" y1="184" x2="90" y2="184"/></g></g>
+    <g class="o" fill="#3E3A39"><circle cx="44" cy="224" r="5"/><circle cx="112" cy="224" r="5"/></g>
+  </svg>
+  </div>
+  <div class="hero-text">
+    <p class="who"><span data-i="who"></span></p>
+    <h1 data-i="h1"></h1>
+    <p data-i="tagline"></p>
+    <div class="box count" role="timer" aria-live="off">
+      <div class="lb" data-i="cdLabel"></div>
+      <div class="nums" id="cd"></div>
+      <small data-i="cdSub"></small>
+    </div>
+  </div>
+</div></section>
+
+<section id="flights"><div class="wrap">
+  <h2><span class="dot" style="background:var(--coral)"></span><span data-i="nFlights"></span></h2>
+  <div class="flights" id="flightList"></div>
+</div></section>
+
+<section id="days"><div class="wrap">
+  <h2><span class="dot" style="background:var(--yama)"></span><span data-i="daysT"></span></h2>
+  <div class="dbar"><div class="dates" id="dates" role="tablist"></div></div>
+  <div id="dayView"></div>
+</div></section>
+
+<section id="todo"><div class="wrap">
+  <h2><span class="dot" style="background:var(--take)"></span><span data-i="todoT"></span></h2>
+  <div class="box todo" id="todoBox"></div>
+</div></section>
+
+<section id="stay"><div class="wrap">
+  <h2><span class="dot" style="background:var(--mizu)"></span><span data-i="nStay"></span></h2>
+  <div class="stays" id="stayList"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div data-i="who" style="margin-bottom:4px"></div><div data-i="foot"></div></div></footer>
+<script>
+{
+const DAYS=[
+{id:'day1',d:'1/14',w:'四',st:'新宿・六本木',title:'新宿逛街、魚輝晚餐、六本木之丘夜景',stay:'THE KNOT TOKYO Shinjuku（西新宿，都廳前站步行 5 分）',
+ meals:[['早餐','CX526 機上餐','8:15 香港起飛'],['午餐','不吃','機上早餐後，直接吃下午茶'],['下午茶','BAM BI COFFEE 西新宿店','舒芙蕾鬆餅配咖啡，飯店步行幾分鐘'],['晚餐','六本木 魚輝（備案 MEAT MAN）','海鮮居酒屋，招牌海膽鮭魚卵土鍋飯','六本木 魚輝 うにいくら土鍋ご飯']],
+ tickets:['N\'EX 東京往返票 ¥5,200/人（14 天有效，回程也用這張）','東京シティビュー 日時指定券 約 ¥2,000–2,200/人','Suica（加到 iPhone 錢包）'],
+ tips:['前一晚紅眼航班，逛街量力而為','展望台採日時指定，先在官網訂 20:30 場','魚輝只有 18 席，週日公休，要提早訂'],
+ items:[
+ ['13:10','see','抵達成田機場 T2','入境、領行李，用 Visit Japan Web 的 QR code 通關。機場不吃，買瓶水就好。'],
+ ['14:23','move','成田 T2 → 新宿（N\'EX）','空港第 2 大樓站平日往新宿的班次：13:48、14:23、14:49、15:18。入境加換票約 1 小時，目標 14:23，趕不上就搭 14:49。約 15:50 到新宿。往返票要憑護照在機場站換票、劃位。','N\'EX|約 85 分|往返票 ¥5,200','Narita Airport Terminal 2 Station'],
+ ['15:50','move','新宿站西口 → 飯店','走西口往都廳方向的地下通道，平坦好拖行李，步行約 15 分；或轉大江戶線新宿 → 都廳前 1 站，出站步行 5 分。','步行 15 分','大江戶線 1 站|Suica','THE KNOT TOKYO Shinjuku'],
+ ['16:15','stay','THE KNOT 入住、放行李','15:00 起可入住，直接辦入住；退房 10:00。','','THE KNOT TOKYO Shinjuku'],
+ ['16:30','cafe','下午茶：BAM BI COFFEE 西新宿店','新大久保人氣韓系咖啡店的 2 號店，2026 年 1 月開幕，招牌是鬆軟的舒芙蕾鬆餅。西新宿 4-18-1，離 THE KNOT 步行只要幾分鐘。10:00–21:30（L.O. 21:00，鬆餅 L.O. 20:30），無固定公休，不接受訂位。','','BAM BI COFFEE 西新宿店'],
+ ['17:15','see','新宿逛街','步行約 15 分到新宿站（或大江戶線都廳前 → 新宿 1 站），逛約 1 小時：西口 Yodobashi 相機總店，或東口 LUMINE、NEWoMan、伊勢丹新宿店。','','Isetan Shinjuku'],
+ ['18:15','move','新宿 → 六本木','都營大江戶線約 10 分，六本木站出站步行約 5 分到魚輝（六本木 7 丁目，近東京中城）。','都營大江戶線|約 10 分|Suica'],
+ ['18:30','eat','六本木 魚輝','小巧的海鮮居酒屋，掘地爐座位要脫鞋。招牌海膽鮭魚卵土鍋飯要煮約 1 小時，入座就先點。平日 17:30–24:00（L.O. 23:00），週日與國定假日公休，每人約 ¥8,500 起。','','六本木 魚輝 Uoteru'],
+ ['18:30','eat','備案：MEAT肉男MAN 六本木店','魚輝訂不到就改這間，肉類串燒居酒屋，六本木站 6 號出口步行 1 分，平日開到早上 5:00，每人約 ¥3,500。','','MEAT肉男MAN 六本木'],
+ ['20:10','move','魚輝 → 六本木之丘','步行約 10 分。','步行 10 分'],
+ ['20:20','see','六本木之丘展望台 東京シティビュー','森大樓 52F，天花板 11 公尺高的全玻璃室內展望台，正對東京鐵塔，夜景最美。10:00–22:00（最後入館 21:30），採日時指定券，訂 20:30 場。','','Tokyo City View Roppongi Hills'],
+ ['21:45','move','六本木 → 都廳前','大江戶線約 12 分回飯店。','都營大江戶線|約 12 分']]},
+{id:'day2',d:'1/15',w:'五',st:'七里濱・江之島',title:'七里濱、Yoridocoro、江之島夕陽',stay:'THE KNOT TOKYO Shinjuku',
+ meals:[['早餐','THE KNOT 自助早餐','MORETHAN TAPAS LOUNGE，約 ¥3,000/人','THE KNOT TOKYO Shinjuku MORETHAN breakfast'],['午餐','Cafe Yoridocoro 稻村ヶ崎','乾物定食，11:00 開門就到','ヨリドコロ 稲村ヶ崎 乾物定食'],['下午茶','見晴亭','抹茶甜點或釜揚魩仔魚丼，只收現金','江の島 見晴亭'],['晚餐','鮨 岩瀬（西新宿）','omakase 晚餐 ¥30,250/人','すし岩瀬 西新宿']],
+ tickets:['江之島・鎌倉周遊券 ¥1,640/人（新宿出發，含江之電無限搭）','江之島岩屋 ¥500/人'],
+ tips:['見晴亭 L.O. 16:30、只收現金','岩屋冬季 15:30 前入場','1 月沒有生魩仔魚'],
+ items:[
+ ['7:00','eat','飯店早餐','MORETHAN TAPAS LOUNGE 自助早餐。','','THE KNOT TOKYO Shinjuku'],
+ ['7:50','move','飯店 → 小田急新宿站','步行約 15 分，或大江戶線坐 1 站到新宿。在小田急售票機買周遊券。','步行 15 分'],
+ ['8:15','move','新宿 → 藤澤 → 鎌倉高校前','小田急快速急行到藤澤約 55 分，轉江之電約 20 分。','小田急|約 55 分|周遊券','江之電|約 20 分|周遊券'],
+ ['9:40','see','鎌倉高校前平交道 → 七里濱','早上人少。沿海邊往稻村ヶ崎方向散步約 30–40 分，天氣好看得到富士山。','','Shichirigahama Beach'],
+ ['11:00','eat','Cafe Yoridocoro 稻村ヶ崎店','招牌乾物定食，靠窗座位看得到江之電經過。','','Yoridocoro Inamuragasaki'],
+ ['12:20','move','稻村ヶ崎 → 江ノ島','江之電約 10 分，出站步行 15 分到弁天橋。','江之電|約 10 分|周遊券'],
+ ['13:00','see','弁天橋 → 江島神社 → Samuel Cocking 苑','島上多坡道和階梯，穿好走的鞋。','','Enoshima Shrine'],
+ ['14:45','see','江之島岩屋','冬季 9:00–16:00，15:30 前入場，成人 ¥500。','','Enoshima Iwaya Caves'],
+ ['15:40','cafe','見晴亭','面向相模灣的老食堂。點抹茶甜點，或釜揚魩仔魚丼當早晚餐。','','見晴亭 江の島'],
+ ['16:30','see','稚兒之淵看夕陽','就在見晴亭下方的岩場，日落約 16:50，天氣好能看到富士山剪影。','','Chigogafuchi Enoshima'],
+ ['17:10','move','江之島 → 新宿','步行約 25–30 分到片瀨江之島站，搭小田急回新宿約 75 分。','步行 30 分','小田急|約 75 分|周遊券'],
+ ['19:30','eat','鮨 岩瀬','西新宿 3 丁目，新宿站步行 7 分。最晚 21:30 入店，週一與第 1、3、5 個週日公休。','','Sushi Iwase Nishi-Shinjuku'],
+ ['22:00','move','回飯店','步行約 15 分。','步行 15 分']]},
+{id:'day3',d:'1/16',w:'六',st:'箱根',title:'箱根環線，入住三井',stay:'HOTEL THE MITSUI HAKONE（小涌谷站步行 2 分）',
+ meals:[['早餐','THE KNOT 自助早餐','7:00 吃完出發'],['午餐','OWAKUDANI KITCHEN','大涌谷咖哩 ¥1,650 起＋黑蛋','OWAKUDANI KITCHEN 大涌谷カレー'],['下午茶','成川美術館 季節風','看蘆之湖與富士山，抹茶和菓子套餐','成川美術館 ティーラウンジ 季節風'],['晚餐','三渓 會席','HOTEL THE MITSUI HAKONE 1F，僅限住客預約','HOTEL THE MITSUI HAKONE 三渓']],
+ tickets:['箱根周遊券 2 日 ¥7,100/人（新宿出發）','浪漫特快特急券 ¥1,150/人（網路）','成川美術館 ¥1,500（持周遊券折 ¥200）'],
+ tips:['大行李寄放 THE KNOT，只帶一晚的包','纜車桃源台–大涌谷段停駛，改搭代行巴士','Thermal Spring 要穿泳衣，記得帶'],
+ items:[
+ ['7:00','eat','飯店早餐','','','THE KNOT TOKYO Shinjuku'],
+ ['7:55','move','飯店 → 小田急新宿站','帶小包步行 15 分，或大江戶線都廳前 → 新宿 1 站。大行李請飯店保管到 1/17。','步行 15 分'],
+ ['8:30','move','新宿 → 箱根湯本','浪漫特快約 85 分，買周遊券（2 日）。','浪漫特快|約 85 分|周遊券＋特急券'],
+ ['10:05','move','箱根湯本 → 小涌谷','先搭登山電車到小涌谷，把包寄放在飯店櫃台，再回車站繼續上山。','箱根登山電車|約 35 分|周遊券','HOTEL THE MITSUI HAKONE'],
+ ['11:00','move','小涌谷 → 強羅 → 早雲山 → 大涌谷','登山電車到強羅，換纜索車到早雲山，再搭空中纜車到大涌谷。','登山電車 10 分','纜索車 10 分','空中纜車 約 8 分'],
+ ['12:00','eat','OWAKUDANI KITCHEN','大涌谷站 2F，10:30–16:00（L.O. 15:30），不能訂位。之後到旁邊的店買黑蛋。','','Owakudani Station'],
+ ['13:15','move','大涌谷 → 桃源台','纜車這段 1/12–2/26 停駛，搭代行巴士（周遊券可用）。','代行巴士|約 20 分*|周遊券'],
+ ['13:50','move','桃源台 → 元箱根','箱根海賊船。','海賊船|約 40 分|周遊券'],
+ ['14:45','see','成川美術館','9:00–17:00。展望廳一整面玻璃看蘆之湖、平和鳥居和富士山。','','Narukawa Art Museum'],
+ ['15:30','cafe','ティーラウンジ 季節風','美術館內，10:00–16:30（L.O. 16:15），點抹茶配老店和菓子，建議帶現金。','','Narukawa Art Museum'],
+ ['16:20','move','元箱根港 → 小涌谷站','箱根登山巴士 H 路線（國道 1 號經由）。','登山巴士|約 25 分*|周遊券'],
+ ['17:00','stay','HOTEL THE MITSUI HAKONE 入住','2026/12/15 開幕。每間客房都有天然溫泉浴池；Thermal Spring 要穿泳衣。入住 15:00、退房 12:00。','','HOTEL THE MITSUI HAKONE'],
+ ['19:00','eat','三渓 會席','17:00–22:00，套餐最後點餐 20:30。訂房時一起訂。','','HOTEL THE MITSUI HAKONE'],
+ ['21:30','cafe','The Bar LAMBENT','15:00–23:00，招牌調酒 ¥3,000 起。','']]},
+{id:'day4',d:'1/17',w:'日',st:'富士山',title:'平和鳥居、自駕看富士山、29 Terrace 燒肉',stay:'THE KNOT TOKYO Shinjuku',
+ meals:[['早餐','RIVERINE 自助早餐','7:00–11:00，看淺間山','HOTEL THE MITSUI HAKONE RIVERINE'],['午餐','馬飼野牧場 農場餐廳','11:00–15:00，在地食材','まかいの牧場 レストラン'],['下午茶','牧場霜淇淋或牧場布丁','布丁 ¥340','まかいの牧場 ソフトクリーム'],['晚餐','焼肉 29 Terrace 代代木本店','招牌厚切蔥鹽牛舌、A5 銘柄和牛']],
+ tickets:['箱根周遊券第 2 天（小涌谷 → 元箱根）','東海巴士 元箱根港 → 三島站（現場付費*）','豐田租車 三島新幹線口 6 小時 ¥6,160 起','新幹線 三島 → 品川'],
+ tips:['國際駕照（台灣駕照要辦日文譯本）','訂車加選雪胎與 ETC 卡','牧場冬季週三、四公休，週日有開'],
+ items:[
+ ['6:30','stay','客房溫泉晨浴','',''],
+ ['7:00','eat','RIVERINE 早餐','主館 2F 自助式早餐。','','HOTEL THE MITSUI HAKONE'],
+ ['8:10','move','小涌谷站 → 元箱根港','退房後搭登山巴士 H 路線。','登山巴士|約 25 分*|周遊券'],
+ ['8:45','see','箱根神社 平和鳥居','元箱根港步行 10 分。早上排隊最短。','','Hakone Shrine Torii of Peace'],
+ ['9:45','move','元箱根港 → 三島站','東海巴士約 1 小時，現場用 IC 卡或現金付費。','東海巴士|約 60 分|現付*'],
+ ['10:50','move','三島站取車 → 馬飼野牧場','豐田租車三島新幹線口店（北口步行 2 分，8:00–20:00）。長泉沼津 IC → 新東名 → 新富士 IC → 西富士道路，約 1 小時。','租車|約 60 分|高速費*','まかいの牧場'],
+ ['12:00','eat','牧場農場餐廳午餐','2025 年翻新，用在地食材。','','まかいの牧場'],
+ ['13:00','see','馬飼野牧場','冬季門票 ¥1,000，最晚 16:00 入場。拍鞦韆與富士山、擠牛奶體驗（免費）。','','まかいの牧場'],
+ ['13:45','cafe','牧場霜淇淋／牧場布丁','牛奶也可以買瓶裝帶走。',''],
+ ['14:30','move','牧場 → 三島站還車','約 1 小時，加滿油再還。天黑前下高原。','租車|約 60 分'],
+ ['15:45','move','三島 → 品川 → 新宿','新幹線ひかり約 35 分（こだま約 45 分），品川換 JR 山手線到新宿約 20 分。','東海道新幹線|約 35 分','山手線|約 20 分'],
+ ['17:15','stay','回 THE KNOT 入住、取行李','',''],
+ ['18:40','move','都廳前 → 代代木','大江戶線往六本木方向，第 2 站，約 5 分；出站步行約 5 分（JR 代代木站東口步行 3 分）。','都營大江戶線|約 5 分|Suica'],
+ ['19:00','eat','焼肉 29 Terrace 代代木本店','A5 銘柄和牛燒肉，招牌是厚切蔥鹽牛舌。推薦「特上 29 コース」13 道 ¥9,000，有焼きしゃぶサーロイン和 A5 菲力。週末晚市 16:00 開始，餐點 L.O. 22:00，另收每人 ¥600 的小菜費。','','29 Terrace Yoyogi'],
+ ['21:00','move','代代木 → 都廳前','大江戶線約 5 分回飯店。','都營大江戶線|約 5 分']]},
+{id:'day5',d:'1/18',w:'一',st:'哈利波特',title:'豪德寺招財貓、哈利波特、和ノ音',stay:'THE KNOT TOKYO Shinjuku',
+ meals:[['早餐','THE KNOT 自助早餐','7:00'],['午餐','影城 Backlot Café','學院主題套餐；或入口處 Food Hall','Warner Bros Studio Tour Tokyo Backlot Cafe'],['下午茶','奶油啤酒＋浪花家總本店鯛魚燒','鯛魚燒週一有開，週二公休','浪花家総本店 たい焼き'],['晚餐','和ノ音 WaNote','YAEN Course ¥50,000/人','和ノ音 WaNote 麻布十番']],
+ tickets:['哈利波特影城門票（官網，10:30 場）','其餘用 Suica'],
+ tips:['和ノ音 7 天內取消收 100%','遲到超過 15 分鐘可能被取消'],
+ items:[
+ ['7:00','eat','飯店早餐','','','THE KNOT TOKYO Shinjuku'],
+ ['7:50','move','新宿 → 豪德寺','小田急「各停」才停豪德寺，約 15 分，出站步行 10–15 分。','小田急各停|約 15 分|Suica','Gotokuji Station'],
+ ['8:30','see','豪德寺 招財貓','6:00–17:00 開放、免費；寺務所 8:00 開始販售招財貓。','','Gotokuji Temple'],
+ ['9:30','move','豪德寺 → 新宿 → 豐島園','小田急回新宿，換大江戶線往光が丘方向，直達豐島園。','小田急 15 分','大江戶線 約 25 分'],
+ ['10:30','see','哈利波特影城','華納兄弟工作室之旅，預留 4–5 小時。','','Warner Bros. Studio Tour Tokyo'],
+ ['12:30','eat','Backlot Café 午餐','在影城中段，有四學院主題套餐；也可以回入口處的 Food Hall。',''],
+ ['13:00','cafe','Butterbeer Bar 奶油啤酒','世界最大的奶油啤酒吧，杯子可以帶走。',''],
+ ['15:30','move','豐島園 → 麻布十番','大江戶線到都廳前換往六本木方向的車，約 40 分。','大江戶線|約 40 分|Suica'],
+ ['16:30','cafe','浪花家總本店','元祖鯛魚燒，11:00–19:00，週二與第 3 個週三公休。','','浪花家総本店 麻布十番'],
+ ['17:30','eat','和ノ音 WaNote','和牛 omakase 搭配投影。麻布十番站步行 4 分，另有 20:30 場。','','Wanote Azabujuban'],
+ ['20:00','move','麻布十番 → 都廳前','大江戶線往新宿方向，約 15 分。','大江戶線|約 15 分']]},
+{id:'day6',d:'1/19',w:'二',st:'東京鐵塔',title:'東京鐵塔晨拍、牛舌午餐、回程',stay:'—',
+ meals:[['早餐','MORETHAN BAKERY','拍完回飯店，咖啡配麵包，吃少一點','MORETHAN BAKERY 西新宿'],['午餐','牛たんの檸檬 總本店','11:30 開門第一輪，極み厚切り牛舌定食','牛たんの檸檬 総本店 厚切り牛たん定食'],['下午茶','成田 T2 機場咖啡',''],['晚餐','CX521 機上餐','16:50 起飛']],
+ tickets:['N\'EX 往返票回程','JR 新宿站西口大型投幣置物櫃（約 ¥700–1,000*）','Suica 餘額可在機場便利商店用完'],
+ tips:['先退房、寄放行李再出門','牛たんの檸檬不定休，前一週確認；定食 60 分鐘制','每人只能託運 1 件'],
+ items:[
+ ['7:00','stay','退房、行李寄放櫃台','退房時間 10:00，先退房比較從容。','','THE KNOT TOKYO Shinjuku'],
+ ['7:15','move','都廳前 → 赤羽橋','大江戶線往六本木方向，約 20 分。','大江戶線|約 20 分|Suica'],
+ ['7:40','see','東京鐵塔正下方','早上光線柔和、遊客少。','','Tokyo Tower'],
+ ['8:10','see','芝公園 4 號地','御成門側，樹林盡頭看鐵塔的經典機位。','','Shiba Park 4-gochi'],
+ ['8:40','see','增上寺','三解脫門與大殿前，寺廟加鐵塔的構圖；寺在鐵塔東側，早上順光。','','Zojoji Temple'],
+ ['9:15','move','大門或赤羽橋 → 都廳前','大江戶線約 25 分。','大江戶線|約 25 分'],
+ ['9:45','cafe','MORETHAN BAKERY','咖啡配一個麵包就好，留胃給牛舌。','','MORETHAN BAKERY Nishi-Shinjuku'],
+ ['10:45','move','飯店 → 新宿站西口','取行李，大江戶線都廳前 → 新宿 1 站（或走地下通道約 15 分），行李放進 JR 新宿站西口的大型投幣置物櫃（牛舌店在地下室，不適合拖大行李）。','大江戶線 1 站|Suica','置物櫃|約 ¥700–1,000*'],
+ ['11:20','eat','牛たんの檸檬 總本店','11:30 開門前到，排第一輪，12:15 前吃完。點「極み厚切り牛舌定食」配檸檬，定食 60 分鐘制。西新宿 7-16-12 YS 大樓 B1，新宿站西口步行約 8 分。','','新宿焼肉 牛たんの檸檬 総本店'],
+ ['12:38','move','新宿 → 成田 T2（N\'EX）','走回新宿站取行李。新宿平日往成田的班次：12:08、12:38、13:08，搭 12:38 約 13:55 到 T2；備案 13:08 約 14:25 到。','N\'EX|約 75–80 分|往返票'],
+ ['13:55','see','成田 T2 報到','起飛前約 3 小時到；可先線上報到。','','Narita Airport Terminal 2'],
+ ['16:50','move','CX521 飛香港','','國泰航空|5 小時 20 分']]}
+];
+
+const CHECK=[
+ ['現在','HOTEL THE MITSUI HAKONE 1/16','訂房時一併訂 1/16 三渓會席（餐廳僅限住客預約）'],
+ ['現在','THE KNOT TOKYO Shinjuku 1/14–16、1/17–19','註明 1/16 寄放大行李一晚'],
+ ['現在','哈利波特影城 1/18 10:30','只在官網購買'],
+ ['現在','和ノ音 WaNote 1/18 17:30','暫定預約，48 小時內確認；8 天前可免費取消'],
+ ['現在','29 Terrace 代代木本店 1/17 19:00','官網或 TableCheck 線上訂位'],
+ ['現在','鮨 岩瀬 1/15 19:30','OMAKASE 可英文訂位'],
+ ['現在','六本木 魚輝 1/14 18:30','TableCheck 可訂；訂不到改 MEAT肉男MAN'],
+ ['前一週','牛たんの檸檬 1/19 11:30','不定休，確認當天有開；可在 TableCheck 預約'],
+ ['12 月','東京シティビュー 1/14 20:30','官網日時指定券'],
+ ['12/16','浪漫特快 1/16 8:30','乘車日前 1 個月 10:00 開賣'],
+ ['12 月','豐田租車 三島新幹線口 1/17','外國駕照專用頁面，加雪胎、ETC、NOC 補償'],
+ ['12 月','國際駕照或日文譯本','澳洲駕照辦 IDP；台灣駕照辦日文譯本'],
+ ['12 月','N\'EX 往返票','網路預購，抵達成田換票'],
+ ['出發前','Visit Japan Web','入境與海關資料'],
+ ['出發前','現金 ¥30,000','見晴亭、季節風、寺廟、巴士'],
+ ['出發前','泳衣','三井 Thermal Spring 需穿泳衣'],
+ ['前一週','確認大涌谷、馬飼野牧場、見晴亭營業','']
+];
+
+const L={"en": {"新宿・六本木": "Shinjuku · Roppongi", "新宿逛街、六本木之丘夜景、魚輝": "Shinjuku shopping, Roppongi Hills night view, Uoteru", "THE KNOT TOKYO Shinjuku（西新宿，都廳前站步行 5 分）": "THE KNOT TOKYO Shinjuku (Nishi-Shinjuku, 5 min walk from Tochomae Station)", "CX526 機上餐": "In-flight meal on CX526", "8:15 香港起飛": "Departs Hong Kong 8:15", "不吃": "Skip", "機上早餐後，直接吃下午茶": "Go straight to afternoon tea after the in-flight breakfast", "BAM BI COFFEE 西新宿店": "BAM BI COFFEE Nishi-Shinjuku", "舒芙蕾鬆餅配咖啡，飯店步行幾分鐘": "Soufflé pancakes and coffee, a few minutes' walk from the hotel", "六本木 魚輝（備案 MEAT MAN）": "Uoteru, Roppongi (backup: MEAT MAN)", "海鮮居酒屋，招牌海膽鮭魚卵土鍋飯": "Seafood izakaya; signature sea urchin and salmon roe clay-pot rice", "N'EX 東京往返票 ¥5,200/人（14 天有效，回程也用這張）": "N'EX Tokyo Round Trip Ticket ¥5,200/person (valid 14 days; use it for the return too)", "東京シティビュー 日時指定券 約 ¥2,000–2,200/人": "Tokyo City View timed-entry ticket, about ¥2,000–2,200/person", "Suica（加到 iPhone 錢包）": "Suica (add it to your iPhone Wallet)", "前一晚紅眼航班，逛街量力而為": "Red-eye flight the night before, so shop only as much as you feel up to", "展望台採日時指定，先在官網訂 18:30 場": "The observatory uses timed tickets; book the 18:30 slot on the official site", "魚輝只有 18 席，週日公休，要提早訂": "Uoteru has only 18 seats and is closed Sundays; book early", "抵達成田機場 T2": "Arrive at Narita Airport T2", "入境、領行李，用 Visit Japan Web 的 QR code 通關。機場不吃，買瓶水就好。": "Clear immigration and collect bags; use your Visit Japan Web QR code. Don't eat at the airport, just grab some water.", "成田 T2 → 新宿（N'EX）": "Narita T2 → Shinjuku (N'EX)", "空港第 2 大樓站平日往新宿的班次：13:48、14:23、14:49、15:18。入境加換票約 1 小時，目標 14:23，趕不上就搭 14:49。約 15:50 到新宿。往返票要憑護照在機場站換票、劃位。": "Weekday trains to Shinjuku from Airport Terminal 2 Station: 13:48, 14:23, 14:49, 15:18. Immigration plus ticket exchange takes about an hour, so aim for 14:23, or take 14:49 if you miss it. Arrive Shinjuku around 15:50. Exchange the round-trip ticket and reserve seats at the airport station with your passport.", "N'EX|約 85 分|往返票 ¥5,200": "N'EX|about 85 min|Round trip ¥5,200", "新宿站西口 → 飯店": "Shinjuku Station West Exit → hotel", "走西口往都廳方向的地下通道，平坦好拖行李，步行約 15 分；或轉大江戶線新宿 → 都廳前 1 站，出站步行 5 分。": "Take the underground passage from the West Exit toward the Metropolitan Government Building; it's flat and easy with luggage, about 15 min on foot. Or take the Oedo Line one stop from Shinjuku to Tochomae, then walk 5 min.", "步行 15 分": "15 min walk", "大江戶線 1 站|Suica": "Oedo Line, 1 stop|Suica", "THE KNOT 入住、放行李": "Check in at THE KNOT, drop bags", "15:00 起可入住，直接辦入住；退房 10:00。": "Check-in from 15:00, so check in right away; check-out 10:00.", "下午茶：BAM BI COFFEE 西新宿店": "Afternoon tea: BAM BI COFFEE Nishi-Shinjuku", "新大久保人氣韓系咖啡店的 2 號店，2026 年 1 月開幕，招牌是鬆軟的舒芙蕾鬆餅。西新宿 4-18-1，離 THE KNOT 步行只要幾分鐘。10:00–21:30（L.O. 21:00，鬆餅 L.O. 20:30），無固定公休，不接受訂位。": "Second branch of a popular Korean-style café from Shin-Okubo, opened January 2026; famous for fluffy soufflé pancakes. 4-18-1 Nishi-Shinjuku, a few minutes' walk from THE KNOT. 10:00–21:30 (L.O. 21:00, pancakes L.O. 20:30), no fixed closing day, no reservations.", "新宿逛街": "Shinjuku shopping", "步行約 15 分到新宿站（或大江戶線都廳前 → 新宿 1 站），逛約 1 小時：西口 Yodobashi 相機總店，或東口 LUMINE、NEWoMan、伊勢丹新宿店。": "Walk about 15 min to Shinjuku Station (or Oedo Line one stop from Tochomae), then shop for about an hour: Yodobashi Camera flagship on the West side, or LUMINE, NEWoMan and Isetan Shinjuku on the East side.", "新宿 → 六本木": "Shinjuku → Roppongi", "都營大江戶線約 10 分，六本木站出站走地下通道到六本木之丘約 5 分。": "Toei Oedo Line about 10 min; from Roppongi Station take the underground passage to Roppongi Hills, about 5 min.", "都營大江戶線|約 10 分|Suica": "Toei Oedo Line|about 10 min|Suica", "六本木之丘展望台 東京シティビュー": "Roppongi Hills observatory: Tokyo City View", "森大樓 52F，天花板 11 公尺高的全玻璃室內展望台，正對東京鐵塔，夜景最美。10:00–22:00（最後入館 21:30），採日時指定券。天氣好可加購屋頂露天 Sky Deck（另付約 ¥500*，冬季與天候不佳可能關閉）。": "Mori Tower 52F: an all-glass indoor observatory with an 11 m ceiling, facing Tokyo Tower, best at night. 10:00–22:00 (last entry 21:30), timed tickets. In good weather you can add the open-air rooftop Sky Deck (about ¥500 extra*; may close in winter or bad weather).", "六本木之丘 → 魚輝": "Roppongi Hills → Uoteru", "步行約 10 分（六本木 7 丁目，近東京中城）。": "About a 10 min walk (Roppongi 7-chome, near Tokyo Midtown).", "步行 10 分": "10 min walk", "六本木 魚輝": "Uoteru, Roppongi", "小巧的海鮮居酒屋，掘地爐座位要脫鞋。招牌海膽鮭魚卵土鍋飯要煮約 1 小時，入座就先點。平日 17:30–24:00（L.O. 23:00），週日與國定假日公休，每人約 ¥8,500 起。": "A small seafood izakaya; shoes off for the sunken kotatsu seats. The signature sea urchin and salmon roe clay-pot rice takes about an hour, so order it as soon as you sit down. Weekdays 17:30–24:00 (L.O. 23:00), closed Sundays and public holidays, from about ¥8,500 per person.", "備案：MEAT肉男MAN 六本木店": "Backup: MEAT MAN, Roppongi", "魚輝訂不到就改這間，肉類串燒居酒屋，六本木站 6 號出口步行 1 分，平日開到早上 5:00，每人約 ¥3,500。": "Go here if Uoteru is fully booked. A meat-skewer izakaya 1 min from Roppongi Station Exit 6, open until 5:00 on weekdays, about ¥3,500 per person.", "六本木 → 都廳前": "Roppongi → Tochomae", "大江戶線約 12 分回飯店。": "Oedo Line about 12 min back to the hotel.", "都營大江戶線|約 12 分": "Toei Oedo Line|about 12 min", "七里濱・江之島": "Shichirigahama · Enoshima", "七里濱、Yoridocoro、江之島夕陽": "Shichirigahama, Yoridocoro, Enoshima sunset", "THE KNOT 自助早餐": "THE KNOT breakfast buffet", "MORETHAN TAPAS LOUNGE，約 ¥3,000/人": "MORETHAN TAPAS LOUNGE, about ¥3,000/person", "Cafe Yoridocoro 稻村ヶ崎": "Cafe Yoridocoro Inamuragasaki", "乾物定食，11:00 開門就到": "Dried-fish set meal; be there when it opens at 11:00", "見晴亭": "Miharashitei", "抹茶甜點或釜揚魩仔魚丼，只收現金": "Matcha dessert or boiled whitebait rice bowl; cash only", "鮨 岩瀬（西新宿）": "Sushi Iwase (Nishi-Shinjuku)", "omakase 晚餐 ¥30,250/人": "Omakase dinner ¥30,250/person", "江之島・鎌倉周遊券 ¥1,640/人（新宿出發，含江之電無限搭）": "Enoshima-Kamakura Freepass ¥1,640/person (from Shinjuku, unlimited Enoden rides)", "江之島岩屋 ¥500/人": "Enoshima Iwaya Caves ¥500/person", "見晴亭 L.O. 16:30、只收現金": "Miharashitei L.O. 16:30, cash only", "岩屋冬季 15:30 前入場": "Iwaya Caves: enter before 15:30 in winter", "1 月沒有生魩仔魚": "No raw whitebait in January", "飯店早餐": "Hotel breakfast", "MORETHAN TAPAS LOUNGE 自助早餐。": "MORETHAN TAPAS LOUNGE breakfast buffet.", "飯店 → 小田急新宿站": "Hotel → Odakyu Shinjuku Station", "步行約 15 分，或大江戶線坐 1 站到新宿。在小田急售票機買周遊券。": "About 15 min on foot, or one stop on the Oedo Line to Shinjuku. Buy the Freepass at an Odakyu ticket machine.", "新宿 → 藤澤 → 鎌倉高校前": "Shinjuku → Fujisawa → Kamakura-Koko-mae", "小田急快速急行到藤澤約 55 分，轉江之電約 20 分。": "Odakyu Rapid Express to Fujisawa about 55 min, then Enoden about 20 min.", "小田急|約 55 分|周遊券": "Odakyu|about 55 min|Freepass", "江之電|約 20 分|周遊券": "Enoden|about 20 min|Freepass", "鎌倉高校前平交道 → 七里濱": "Kamakura-Koko-mae crossing → Shichirigahama", "早上人少。沿海邊往稻村ヶ崎方向散步約 30–40 分，天氣好看得到富士山。": "Few people in the morning. Walk along the shore toward Inamuragasaki for about 30–40 min; on a clear day you can see Mt Fuji.", "Cafe Yoridocoro 稻村ヶ崎店": "Cafe Yoridocoro Inamuragasaki", "招牌乾物定食，靠窗座位看得到江之電經過。": "Signature dried-fish set meal; window seats look out on passing Enoden trains.", "稻村ヶ崎 → 江ノ島": "Inamuragasaki → Enoshima", "江之電約 10 分，出站步行 15 分到弁天橋。": "Enoden about 10 min, then a 15 min walk to Benten Bridge.", "江之電|約 10 分|周遊券": "Enoden|about 10 min|Freepass", "弁天橋 → 江島神社 → Samuel Cocking 苑": "Benten Bridge → Enoshima Shrine → Samuel Cocking Garden", "島上多坡道和階梯，穿好走的鞋。": "The island has lots of slopes and steps, so wear comfortable shoes.", "江之島岩屋": "Enoshima Iwaya Caves", "冬季 9:00–16:00，15:30 前入場，成人 ¥500。": "Winter 9:00–16:00, enter before 15:30, adults ¥500.", "面向相模灣的老食堂。點抹茶甜點，或釜揚魩仔魚丼當早晚餐。": "An old eatery facing Sagami Bay. Order a matcha dessert, or a boiled whitebait rice bowl as an early dinner.", "稚兒之淵看夕陽": "Sunset at Chigogafuchi", "就在見晴亭下方的岩場，日落約 16:50，天氣好能看到富士山剪影。": "The rocky shore right below Miharashitei. Sunset is around 16:50; on a clear day you'll see Mt Fuji's silhouette.", "江之島 → 新宿": "Enoshima → Shinjuku", "步行約 25–30 分到片瀨江之島站，搭小田急回新宿約 75 分。": "Walk about 25–30 min to Katase-Enoshima Station, then Odakyu back to Shinjuku, about 75 min.", "步行 30 分": "30 min walk", "小田急|約 75 分|周遊券": "Odakyu|about 75 min|Freepass", "鮨 岩瀬": "Sushi Iwase", "西新宿 3 丁目，新宿站步行 7 分。最晚 21:30 入店，週一與第 1、3、5 個週日公休。": "Nishi-Shinjuku 3-chome, 7 min walk from Shinjuku Station. Last entry 21:30; closed Mondays and the 1st, 3rd and 5th Sundays.", "回飯店": "Back to the hotel", "步行約 15 分。": "About a 15 min walk.", "箱根": "Hakone", "箱根環線，入住三井": "Hakone loop, stay at The Mitsui", "HOTEL THE MITSUI HAKONE（小涌谷站步行 2 分）": "HOTEL THE MITSUI HAKONE (2 min walk from Kowakudani Station)", "7:00 吃完出發": "Eat at 7:00, then head out", "大涌谷咖哩 ¥1,650 起＋黑蛋": "Owakudani curry from ¥1,650, plus black eggs", "成川美術館 季節風": "Narukawa Art Museum, Kisetsufu", "看蘆之湖與富士山，抹茶和菓子套餐": "Views of Lake Ashi and Mt Fuji; matcha and wagashi set", "三渓 會席": "Sankei kaiseki", "HOTEL THE MITSUI HAKONE 1F，僅限住客預約": "HOTEL THE MITSUI HAKONE 1F; reservations for hotel guests only", "箱根周遊券 2 日 ¥7,100/人（新宿出發）": "Hakone Freepass, 2 days, ¥7,100/person (from Shinjuku)", "浪漫特快特急券 ¥1,150/人（網路）": "Romancecar limited-express ticket ¥1,150/person (online)", "成川美術館 ¥1,500（持周遊券折 ¥200）": "Narukawa Art Museum ¥1,500 (¥200 off with Freepass)", "大行李寄放 THE KNOT，只帶一晚的包": "Leave big luggage at THE KNOT; bring just an overnight bag", "纜車桃源台–大涌谷段停駛，改搭代行巴士": "Ropeway closed between Togendai and Owakudani; take the replacement bus", "Thermal Spring 要穿泳衣，記得帶": "The Thermal Spring requires swimwear; remember to pack it", "帶小包步行 15 分，或大江戶線都廳前 → 新宿 1 站。大行李請飯店保管到 1/17。": "Walk 15 min with a small bag, or Oedo Line one stop from Tochomae to Shinjuku. Ask the hotel to keep your big luggage until 1/17.", "新宿 → 箱根湯本": "Shinjuku → Hakone-Yumoto", "浪漫特快約 85 分，買周遊券（2 日）。": "Romancecar about 85 min; buy the 2-day Freepass.", "浪漫特快|約 85 分|周遊券＋特急券": "Romancecar|about 85 min|Freepass + express ticket", "箱根湯本 → 小涌谷": "Hakone-Yumoto → Kowakudani", "先搭登山電車到小涌谷，把包寄放在飯店櫃台，再回車站繼續上山。": "Take the Tozan train to Kowakudani first, leave your bag at the hotel front desk, then go back to the station and continue uphill.", "箱根登山電車|約 35 分|周遊券": "Hakone Tozan Train|about 35 min|Freepass", "小涌谷 → 強羅 → 早雲山 → 大涌谷": "Kowakudani → Gora → Sounzan → Owakudani", "登山電車到強羅，換纜索車到早雲山，再搭空中纜車到大涌谷。": "Tozan train to Gora, cable car to Sounzan, then the ropeway to Owakudani.", "登山電車 10 分": "Tozan train 10 min", "纜索車 10 分": "Cable car 10 min", "空中纜車 約 8 分": "Ropeway about 8 min", "大涌谷站 2F，10:30–16:00（L.O. 15:30），不能訂位。之後到旁邊的店買黑蛋。": "Owakudani Station 2F, 10:30–16:00 (L.O. 15:30), no reservations. Buy black eggs at the shop next door afterwards.", "大涌谷 → 桃源台": "Owakudani → Togendai", "纜車這段 1/12–2/26 停駛，搭代行巴士（周遊券可用）。": "This ropeway section is closed 1/12–2/26; take the replacement bus (Freepass valid).", "代行巴士|約 20 分*|周遊券": "Replacement bus|about 20 min*|Freepass", "桃源台 → 元箱根": "Togendai → Moto-Hakone", "箱根海賊船。": "Hakone Sightseeing Cruise (pirate ship).", "海賊船|約 40 分|周遊券": "Pirate ship|about 40 min|Freepass", "成川美術館": "Narukawa Art Museum", "9:00–17:00。展望廳一整面玻璃看蘆之湖、平和鳥居和富士山。": "9:00–17:00. The observation lounge's wall of glass looks out over Lake Ashi, the Peace Torii and Mt Fuji.", "ティーラウンジ 季節風": "Tea Lounge Kisetsufu", "美術館內，10:00–16:30（L.O. 16:15），點抹茶配老店和菓子，建議帶現金。": "Inside the museum, 10:00–16:30 (L.O. 16:15). Order matcha with traditional wagashi; bring cash just in case.", "元箱根港 → 小涌谷站": "Moto-Hakone Port → Kowakudani Station", "箱根登山巴士 H 路線（國道 1 號經由）。": "Hakone Tozan Bus Route H (via National Route 1).", "登山巴士|約 25 分*|周遊券": "Tozan Bus|about 25 min*|Freepass", "HOTEL THE MITSUI HAKONE 入住": "Check in at HOTEL THE MITSUI HAKONE", "2026/12/15 開幕。每間客房都有天然溫泉浴池；Thermal Spring 要穿泳衣。入住 15:00、退房 12:00。": "Opened 15 December 2026. Every room has its own natural hot-spring bath; the Thermal Spring requires swimwear. Check-in 15:00, check-out 12:00.", "17:00–22:00，套餐最後點餐 20:30。訂房時一起訂。": "17:00–22:00, last order for courses 20:30. Book it together with your room.", "15:00–23:00，招牌調酒 ¥3,000 起。": "15:00–23:00, signature cocktails from ¥3,000.", "富士山": "Mt Fuji", "平和鳥居、自駕看富士山、29 Terrace 燒肉": "Peace Torii, drive to see Mt Fuji, 29 Terrace yakiniku", "RIVERINE 自助早餐": "RIVERINE breakfast buffet", "7:00–11:00，看淺間山": "7:00–11:00, with views of Mt Sengen", "馬飼野牧場 農場餐廳": "Makaino Farm restaurant", "11:00–15:00，在地食材": "11:00–15:00, local ingredients", "牧場霜淇淋或牧場布丁": "Farm soft-serve or farm pudding", "布丁 ¥340": "Pudding ¥340", "焼肉 29 Terrace 代代木本店": "Yakiniku 29 Terrace, Yoyogi main branch", "招牌厚切蔥鹽牛舌、A5 銘柄和牛": "Signature thick-cut tongue with scallion and salt; A5 branded wagyu", "箱根周遊券第 2 天（小涌谷 → 元箱根）": "Hakone Freepass day 2 (Kowakudani → Moto-Hakone)", "東海巴士 元箱根港 → 三島站（現場付費*）": "Tokai Bus, Moto-Hakone Port → Mishima Station (pay on board*)", "豐田租車 三島新幹線口 6 小時 ¥6,160 起": "Toyota Rent a Car, Mishima Shinkansen Exit, 6 hours from ¥6,160", "新幹線 三島 → 品川": "Shinkansen, Mishima → Shinagawa", "國際駕照（台灣駕照要辦日文譯本）": "International Driving Permit (a Taiwanese licence needs a Japanese translation instead)", "訂車加選雪胎與 ETC 卡": "Add snow tyres and an ETC card when booking the car", "牧場冬季週三、四公休，週日有開": "The farm closes Wednesdays and Thursdays in winter; open Sundays", "客房溫泉晨浴": "Morning soak in your in-room onsen", "RIVERINE 早餐": "RIVERINE breakfast", "主館 2F 自助式早餐。": "Breakfast buffet on 2F of the main building.", "小涌谷站 → 元箱根港": "Kowakudani Station → Moto-Hakone Port", "退房後搭登山巴士 H 路線。": "After check-out, take Tozan Bus Route H.", "箱根神社 平和鳥居": "Hakone Shrine Peace Torii", "元箱根港步行 10 分。早上排隊最短。": "10 min walk from Moto-Hakone Port. The queue is shortest in the morning.", "元箱根港 → 三島站": "Moto-Hakone Port → Mishima Station", "東海巴士約 1 小時，現場用 IC 卡或現金付費。": "Tokai Bus about 1 hour; pay on board with an IC card or cash.", "東海巴士|約 60 分|現付*": "Tokai Bus|about 60 min|pay on board*", "三島站取車 → 馬飼野牧場": "Pick up the car at Mishima → Makaino Farm", "豐田租車三島新幹線口店（北口步行 2 分，8:00–20:00）。長泉沼津 IC → 新東名 → 新富士 IC → 西富士道路，約 1 小時。": "Toyota Rent a Car, Mishima Shinkansen Exit branch (2 min walk from the North Exit, 8:00–20:00). Nagaizumi-Numazu IC → Shin-Tomei → Shin-Fuji IC → Nishi-Fuji Road, about 1 hour.", "租車|約 60 分|高速費*": "Rental car|about 60 min|tolls*", "牧場農場餐廳午餐": "Lunch at the farm restaurant", "2025 年翻新，用在地食材。": "Renovated in 2025; uses local ingredients.", "馬飼野牧場": "Makaino Farm", "冬季門票 ¥1,000，最晚 16:00 入場。拍鞦韆與富士山、擠牛奶體驗（免費）。": "Winter admission ¥1,000, last entry 16:00. Photos on the swing with Mt Fuji, and a free cow-milking experience.", "牧場霜淇淋／牧場布丁": "Farm soft-serve / farm pudding", "牛奶也可以買瓶裝帶走。": "You can also buy bottled milk to take away.", "牧場 → 三島站還車": "Farm → return the car at Mishima", "約 1 小時，加滿油再還。天黑前下高原。": "About 1 hour; fill up the tank before returning it. Get off the plateau before dark.", "租車|約 60 分": "Rental car|about 60 min", "三島 → 品川 → 新宿": "Mishima → Shinagawa → Shinjuku", "新幹線ひかり約 35 分（こだま約 45 分），品川換 JR 山手線到新宿約 20 分。": "Shinkansen Hikari about 35 min (Kodama about 45 min); change at Shinagawa to the JR Yamanote Line to Shinjuku, about 20 min.", "東海道新幹線|約 35 分": "Tokaido Shinkansen|about 35 min", "山手線|約 20 分": "Yamanote Line|about 20 min", "回 THE KNOT 入住、取行李": "Back to THE KNOT: check in, collect luggage", "都廳前 → 代代木": "Tochomae → Yoyogi", "大江戶線往六本木方向，第 2 站，約 5 分；出站步行約 5 分（JR 代代木站東口步行 3 分）。": "Oedo Line toward Roppongi, 2nd stop, about 5 min; then about a 5 min walk (3 min from JR Yoyogi Station East Exit).", "都營大江戶線|約 5 分|Suica": "Toei Oedo Line|about 5 min|Suica", "A5 銘柄和牛燒肉，招牌是厚切蔥鹽牛舌。推薦「特上 29 コース」13 道 ¥9,000，有焼きしゃぶサーロイン和 A5 菲力。週末晚市 16:00 開始，餐點 L.O. 22:00，另收每人 ¥600 的小菜費。": "A5 branded-wagyu yakiniku, famous for thick-cut tongue with scallion and salt. Try the 13-dish \"Tokujo 29 Course\" (¥9,000) with grilled-shabu sirloin and A5 fillet. Weekend dinner from 16:00, food L.O. 22:00, plus a ¥600 per person table charge.", "代代木 → 都廳前": "Yoyogi → Tochomae", "大江戶線約 5 分回飯店。": "Oedo Line about 5 min back to the hotel.", "都營大江戶線|約 5 分": "Toei Oedo Line|about 5 min", "哈利波特": "Harry Potter", "豪德寺招財貓、哈利波特、和ノ音": "Gotokuji lucky cats, Harry Potter, Wanote", "影城 Backlot Café": "Studio Tour Backlot Café", "學院主題套餐；或入口處 Food Hall": "House-themed set meals; or the Food Hall at the entrance", "奶油啤酒＋浪花家總本店鯛魚燒": "Butterbeer + taiyaki at Naniwaya Sohonten", "鯛魚燒週一有開，週二公休": "The taiyaki shop is open Mondays, closed Tuesdays", "和ノ音 WaNote": "Wanote", "YAEN Course ¥50,000/人": "YAEN Course ¥50,000/person", "哈利波特影城門票（官網，10:30 場）": "Harry Potter studio tickets (official site, 10:30 slot)", "其餘用 Suica": "Suica for everything else", "和ノ音 7 天內取消收 100%": "Wanote charges 100% for cancellations within 7 days", "遲到超過 15 分鐘可能被取消": "Arriving more than 15 min late may cancel your booking", "新宿 → 豪德寺": "Shinjuku → Gotokuji", "小田急「各停」才停豪德寺，約 15 分，出站步行 10–15 分。": "Only Odakyu local trains stop at Gotokuji, about 15 min; then a 10–15 min walk.", "小田急各停|約 15 分|Suica": "Odakyu local|about 15 min|Suica", "豪德寺 招財貓": "Gotokuji lucky cats", "6:00–17:00 開放、免費；寺務所 8:00 開始販售招財貓。": "Open 6:00–17:00, free; the temple office sells lucky cats from 8:00.", "豪德寺 → 新宿 → 豐島園": "Gotokuji → Shinjuku → Toshimaen", "小田急回新宿，換大江戶線往光が丘方向，直達豐島園。": "Odakyu back to Shinjuku, then the Oedo Line toward Hikarigaoka, direct to Toshimaen.", "小田急 15 分": "Odakyu 15 min", "大江戶線 約 25 分": "Oedo Line about 25 min", "哈利波特影城": "Harry Potter studio", "華納兄弟工作室之旅，預留 4–5 小時。": "Warner Bros. Studio Tour Tokyo; allow 4–5 hours.", "Backlot Café 午餐": "Lunch at the Backlot Café", "在影城中段，有四學院主題套餐；也可以回入口處的 Food Hall。": "Midway through the tour, with set meals themed on the four houses; or go back to the Food Hall by the entrance.", "Butterbeer Bar 奶油啤酒": "Butterbeer Bar", "世界最大的奶油啤酒吧，杯子可以帶走。": "The world's largest Butterbeer bar; you can keep the cup.", "豐島園 → 麻布十番": "Toshimaen → Azabu-Juban", "大江戶線到都廳前換往六本木方向的車，約 40 分。": "Oedo Line to Tochomae, change to a train toward Roppongi, about 40 min.", "大江戶線|約 40 分|Suica": "Oedo Line|about 40 min|Suica", "浪花家總本店": "Naniwaya Sohonten", "元祖鯛魚燒，11:00–19:00，週二與第 3 個週三公休。": "The original taiyaki shop, 11:00–19:00, closed Tuesdays and the 3rd Wednesday.", "和牛 omakase 搭配投影。麻布十番站步行 4 分，另有 20:30 場。": "Wagyu omakase with projection mapping. 4 min walk from Azabu-Juban Station; there is also a 20:30 seating.", "麻布十番 → 都廳前": "Azabu-Juban → Tochomae", "大江戶線往新宿方向，約 15 分。": "Oedo Line toward Shinjuku, about 15 min.", "大江戶線|約 15 分": "Oedo Line|about 15 min", "東京鐵塔": "Tokyo Tower", "東京鐵塔晨拍、牛舌午餐、回程": "Tokyo Tower at dawn, beef-tongue lunch, flight home", "拍完回飯店，咖啡配麵包，吃少一點": "Back at the hotel after the photo walk: coffee and a pastry, keep it light", "牛たんの檸檬 總本店": "Gyutan no Lemon main branch", "11:30 開門第一輪，極み厚切り牛舌定食": "First seating at the 11:30 opening: Kiwami thick-cut beef-tongue set", "成田 T2 機場咖啡": "Café at Narita T2", "CX521 機上餐": "In-flight meal on CX521", "16:50 起飛": "Departs 16:50", "N'EX 往返票回程": "N'EX round-trip ticket, return leg", "JR 新宿站西口大型投幣置物櫃（約 ¥700–1,000*）": "Large coin lockers at JR Shinjuku Station West Exit (about ¥700–1,000*)", "Suica 餘額可在機場便利商店用完": "Spend leftover Suica balance at airport convenience stores", "先退房、寄放行李再出門": "Check out and leave your luggage before heading out", "牛たんの檸檬不定休，前一週確認；定食 60 分鐘制": "Gyutan no Lemon has irregular closing days, so check the week before; set meals are limited to 60 min", "每人只能託運 1 件": "Only 1 checked bag per person", "退房、行李寄放櫃台": "Check out, leave luggage at the front desk", "退房時間 10:00，先退房比較從容。": "Check-out is 10:00; checking out early keeps things relaxed.", "都廳前 → 赤羽橋": "Tochomae → Akabanebashi", "大江戶線往六本木方向，約 20 分。": "Oedo Line toward Roppongi, about 20 min.", "大江戶線|約 20 分|Suica": "Oedo Line|about 20 min|Suica", "東京鐵塔正下方": "Directly beneath Tokyo Tower", "早上光線柔和、遊客少。": "Soft morning light and few visitors.", "芝公園 4 號地": "Shiba Park Area 4", "御成門側，樹林盡頭看鐵塔的經典機位。": "On the Onarimon side: the classic shot of the tower at the end of the trees.", "增上寺": "Zojoji Temple", "三解脫門與大殿前，寺廟加鐵塔的構圖；寺在鐵塔東側，早上順光。": "In front of the Sangedatsumon gate and main hall, temple and tower in one frame; the temple is east of the tower, so the morning light is behind you.", "大門或赤羽橋 → 都廳前": "Daimon or Akabanebashi → Tochomae", "大江戶線約 25 分。": "Oedo Line about 25 min.", "大江戶線|約 25 分": "Oedo Line|about 25 min", "咖啡配一個麵包就好，留胃給牛舌。": "Just a coffee and one pastry; save room for the beef tongue.", "飯店 → 新宿站西口": "Hotel → Shinjuku Station West Exit", "取行李，大江戶線都廳前 → 新宿 1 站（或走地下通道約 15 分），行李放進 JR 新宿站西口的大型投幣置物櫃（牛舌店在地下室，不適合拖大行李）。": "Collect your luggage and take the Oedo Line one stop from Tochomae to Shinjuku (or the underground passage, about 15 min). Put it in the large coin lockers at JR Shinjuku Station West Exit (the restaurant is in a basement, not great for big suitcases).", "置物櫃|約 ¥700–1,000*": "Lockers|about ¥700–1,000*", "11:30 開門前到，排第一輪，12:15 前吃完。點「極み厚切り牛舌定食」配檸檬，定食 60 分鐘制。西新宿 7-16-12 YS 大樓 B1，新宿站西口步行約 8 分。": "Get there before the 11:30 opening for the first seating and finish by 12:15. Order the Kiwami thick-cut beef-tongue set with lemon; set meals are limited to 60 min. B1, YS Building, 7-16-12 Nishi-Shinjuku, about 8 min walk from Shinjuku Station West Exit.", "新宿 → 成田 T2（N'EX）": "Shinjuku → Narita T2 (N'EX)", "走回新宿站取行李。新宿平日往成田的班次：12:08、12:38、13:08，搭 12:38 約 13:55 到 T2；備案 13:08 約 14:25 到。": "Walk back to Shinjuku Station and collect your luggage. Weekday trains from Shinjuku to Narita: 12:08, 12:38, 13:08. The 12:38 reaches T2 around 13:55; the 13:08 backup arrives around 14:25.", "N'EX|約 75–80 分|往返票": "N'EX|about 75–80 min|Round trip", "成田 T2 報到": "Check in at Narita T2", "起飛前約 3 小時到；可先線上報到。": "About 3 hours before departure; you can check in online first.", "CX521 飛香港": "CX521 to Hong Kong", "國泰航空|5 小時 20 分": "Cathay Pacific|5 h 20 min", "現在": "Now", "訂房時一併訂 1/16 三渓會席（餐廳僅限住客預約）": "Book the 1/16 Sankei kaiseki together with the room (guests only)", "THE KNOT TOKYO Shinjuku 1/14–16、1/17–19": "THE KNOT TOKYO Shinjuku 1/14–16, 1/17–19", "註明 1/16 寄放大行李一晚": "Note that you'll leave big luggage there on the night of 1/16", "哈利波特影城 1/18 10:30": "Harry Potter studio 1/18 10:30", "只在官網購買": "Official site only", "和ノ音 WaNote 1/18 17:30": "Wanote 1/18 17:30", "暫定預約，48 小時內確認；8 天前可免費取消": "Provisional booking, confirmed within 48 hours; free cancellation up to 8 days before", "29 Terrace 代代木本店 1/17 19:00": "29 Terrace Yoyogi 1/17 19:00", "官網或 TableCheck 線上訂位": "Book online on the official site or TableCheck", "鮨 岩瀬 1/15 20:00": "Sushi Iwase 1/15 20:00", "OMAKASE 可英文訂位": "Bookable in English via OMAKASE", "六本木 魚輝 1/14 20:00": "Uoteru, Roppongi 1/14 20:00", "TableCheck 可訂；訂不到改 MEAT肉男MAN": "Bookable on TableCheck; if full, switch to MEAT MAN", "前一週": "Week before", "牛たんの檸檬 1/19 11:30": "Gyutan no Lemon 1/19 11:30", "不定休，確認當天有開；可在 TableCheck 預約": "Irregular closing days; confirm it's open that day. Bookable on TableCheck", "12 月": "December", "東京シティビュー 1/14 18:30": "Tokyo City View 1/14 18:30", "官網日時指定券": "Timed ticket on the official site", "浪漫特快 1/16 8:30": "Romancecar 1/16 8:30", "乘車日前 1 個月 10:00 開賣": "On sale at 10:00 one month before the travel date", "豐田租車 三島新幹線口 1/17": "Toyota Rent a Car, Mishima Shinkansen Exit 1/17", "外國駕照專用頁面，加雪胎、ETC、NOC 補償": "Use the foreign-licence booking page; add snow tyres, ETC and NOC cover", "國際駕照或日文譯本": "International Driving Permit or Japanese translation", "澳洲駕照辦 IDP；台灣駕照辦日文譯本": "IDP for an Australian licence; Japanese translation for a Taiwanese licence", "N'EX 往返票": "N'EX round-trip ticket", "網路預購，抵達成田換票": "Buy online in advance, exchange on arrival at Narita", "出發前": "Before you go", "入境與海關資料": "Immigration and customs details", "現金 ¥30,000": "Cash ¥30,000", "見晴亭、季節風、寺廟、巴士": "Miharashitei, Kisetsufu, temples, buses", "泳衣": "Swimwear", "三井 Thermal Spring 需穿泳衣": "Swimwear needed for the Mitsui Thermal Spring", "確認大涌谷、馬飼野牧場、見晴亭營業": "Check that Owakudani, Makaino Farm and Miharashitei are open", "都營大江戶線約 10 分，六本木站出站步行約 5 分到魚輝（六本木 7 丁目，近東京中城）。": "Toei Oedo Line about 10 min; from Roppongi Station it's about a 5 min walk to Uoteru (Roppongi 7-chome, near Tokyo Midtown).", "魚輝 → 六本木之丘": "Uoteru → Roppongi Hills", "步行約 10 分。": "About a 10 min walk.", "森大樓 52F，天花板 11 公尺高的全玻璃室內展望台，正對東京鐵塔，夜景最美。10:00–22:00（最後入館 21:30），採日時指定券，訂 20:30 場。": "Mori Tower 52F: an all-glass indoor observatory with an 11 m ceiling, facing Tokyo Tower, best at night. 10:00–22:00 (last entry 21:30), timed tickets; book the 20:30 slot.", "展望台採日時指定，先在官網訂 20:30 場": "The observatory uses timed tickets; book the 20:30 slot on the official site", "新宿逛街、魚輝晚餐、六本木之丘夜景": "Shinjuku shopping, dinner at Uoteru, Roppongi Hills night view", "東京シティビュー 1/14 20:30": "Tokyo City View 1/14 20:30", "六本木 魚輝 1/14 18:30": "Uoteru, Roppongi 1/14 18:30", "鮨 岩瀬 1/15 19:30": "Sushi Iwase 1/15 19:30"}, "yue": {"新宿・六本木": "新宿・六本木", "新宿逛街、六本木之丘夜景、魚輝": "新宿行街、六本木之丘夜景、魚輝", "THE KNOT TOKYO Shinjuku（西新宿，都廳前站步行 5 分）": "THE KNOT TOKYO Shinjuku（西新宿，都廳前站行 5 分鐘）", "CX526 機上餐": "CX526 飛機餐", "8:15 香港起飛": "8:15 香港起飛", "不吃": "唔食", "機上早餐後，直接吃下午茶": "食完飛機早餐，直接食下午茶", "BAM BI COFFEE 西新宿店": "BAM BI COFFEE 西新宿店", "舒芙蕾鬆餅配咖啡，飯店步行幾分鐘": "梳乎厘班戟配咖啡，由酒店行幾分鐘就到", "六本木 魚輝（備案 MEAT MAN）": "六本木 魚輝（後備：MEAT MAN）", "海鮮居酒屋，招牌海膽鮭魚卵土鍋飯": "海鮮居酒屋，招牌海膽三文魚籽土鍋飯", "N'EX 東京往返票 ¥5,200/人（14 天有效，回程也用這張）": "N'EX 東京來回票 ¥5,200/位（14 日內有效，返程都用呢張）", "東京シティビュー 日時指定券 約 ¥2,000–2,200/人": "東京シティビュー 指定時段門票 大約 ¥2,000–2,200/位", "Suica（加到 iPhone 錢包）": "Suica（加落 iPhone 銀包）", "前一晚紅眼航班，逛街量力而為": "前一晚搭紅眼機，行街量力而為", "展望台採日時指定，先在官網訂 18:30 場": "展望台要預約時段，記得上官網訂 18:30 嗰場", "魚輝只有 18 席，週日公休，要提早訂": "魚輝得 18 個位，星期日休息，要早啲訂", "抵達成田機場 T2": "抵達成田機場 T2", "入境、領行李，用 Visit Japan Web 的 QR code 通關。機場不吃，買瓶水就好。": "過關、攞行李，用 Visit Japan Web 嘅 QR code 過關。喺機場唔食嘢，買支水就得。", "成田 T2 → 新宿（N'EX）": "成田 T2 → 新宿（N'EX）", "空港第 2 大樓站平日往新宿的班次：13:48、14:23、14:49、15:18。入境加換票約 1 小時，目標 14:23，趕不上就搭 14:49。約 15:50 到新宿。往返票要憑護照在機場站換票、劃位。": "空港第 2 大樓站平日去新宿嘅班次：13:48、14:23、14:49、15:18。過關加換票大約 1 個鐘，目標 14:23，趕唔切就搭 14:49，大約 15:50 到新宿。來回票要憑護照喺機場站換票、劃位。", "N'EX|約 85 分|往返票 ¥5,200": "N'EX|大約 85 分鐘|來回票 ¥5,200", "新宿站西口 → 飯店": "新宿站西口 → 酒店", "走西口往都廳方向的地下通道，平坦好拖行李，步行約 15 分；或轉大江戶線新宿 → 都廳前 1 站，出站步行 5 分。": "由西口行往都廳方向嘅地下通道，路面平坦好拖行李，行大約 15 分鐘；或者轉大江戶線由新宿搭 1 個站去都廳前，出站再行 5 分鐘。", "步行 15 分": "行 15 分鐘", "大江戶線 1 站|Suica": "大江戶線 1 個站|Suica", "THE KNOT 入住、放行李": "THE KNOT Check-in、放行李", "15:00 起可入住，直接辦入住；退房 10:00。": "15:00 開始可以 check-in，直接辦；10:00 check-out。", "下午茶：BAM BI COFFEE 西新宿店": "下午茶：BAM BI COFFEE 西新宿店", "新大久保人氣韓系咖啡店的 2 號店，2026 年 1 月開幕，招牌是鬆軟的舒芙蕾鬆餅。西新宿 4-18-1，離 THE KNOT 步行只要幾分鐘。10:00–21:30（L.O. 21:00，鬆餅 L.O. 20:30），無固定公休，不接受訂位。": "新大久保人氣韓風咖啡店嘅 2 號店，2026 年 1 月開幕，招牌係鬆軟嘅梳乎厘班戟。西新宿 4-18-1，由 THE KNOT 行幾分鐘就到。10:00–21:30（L.O. 21:00，班戟 L.O. 20:30），冇固定休息日，唔收訂位。", "新宿逛街": "新宿行街", "步行約 15 分到新宿站（或大江戶線都廳前 → 新宿 1 站），逛約 1 小時：西口 Yodobashi 相機總店，或東口 LUMINE、NEWoMan、伊勢丹新宿店。": "行大約 15 分鐘去新宿站（或者大江戶線由都廳前搭 1 個站），行大約 1 個鐘：西口 Yodobashi 相機總店，或者東口 LUMINE、NEWoMan、伊勢丹新宿店。", "新宿 → 六本木": "新宿 → 六本木", "都營大江戶線約 10 分，六本木站出站走地下通道到六本木之丘約 5 分。": "都營大江戶線大約 10 分鐘，六本木站出閘行地下通道去六本木之丘大約 5 分鐘。", "都營大江戶線|約 10 分|Suica": "都營大江戶線|大約 10 分鐘|Suica", "六本木之丘展望台 東京シティビュー": "六本木之丘展望台 東京シティビュー", "森大樓 52F，天花板 11 公尺高的全玻璃室內展望台，正對東京鐵塔，夜景最美。10:00–22:00（最後入館 21:30），採日時指定券。天氣好可加購屋頂露天 Sky Deck（另付約 ¥500*，冬季與天候不佳可能關閉）。": "森大廈 52 樓，樓底 11 米高嘅全玻璃室內展望台，正對東京鐵塔，夜景最靚。10:00–22:00（最後入場 21:30），要預約時段。天氣好可以加錢上天台露天 Sky Deck（另外大約 ¥500*，冬天或者天氣唔好可能會關）。", "六本木之丘 → 魚輝": "六本木之丘 → 魚輝", "步行約 10 分（六本木 7 丁目，近東京中城）。": "行大約 10 分鐘（六本木 7 丁目，近東京中城）。", "步行 10 分": "行 10 分鐘", "六本木 魚輝": "六本木 魚輝", "小巧的海鮮居酒屋，掘地爐座位要脫鞋。招牌海膽鮭魚卵土鍋飯要煮約 1 小時，入座就先點。平日 17:30–24:00（L.O. 23:00），週日與國定假日公休，每人約 ¥8,500 起。": "細細間嘅海鮮居酒屋，掘地爐座位要除鞋。招牌海膽三文魚籽土鍋飯要煮大約 1 個鐘，一坐低就叫。平日 17:30–24:00（L.O. 23:00），星期日同公眾假期休息，每位大約 ¥8,500 起。", "備案：MEAT肉男MAN 六本木店": "後備：MEAT肉男MAN 六本木店", "魚輝訂不到就改這間，肉類串燒居酒屋，六本木站 6 號出口步行 1 分，平日開到早上 5:00，每人約 ¥3,500。": "魚輝訂唔到就改去呢間，肉類串燒居酒屋，六本木站 6 號出口行 1 分鐘，平日開到朝早 5:00，每位大約 ¥3,500。", "六本木 → 都廳前": "六本木 → 都廳前", "大江戶線約 12 分回飯店。": "大江戶線大約 12 分鐘返酒店。", "都營大江戶線|約 12 分": "都營大江戶線|大約 12 分鐘", "七里濱・江之島": "七里濱・江之島", "七里濱、Yoridocoro、江之島夕陽": "七里濱、Yoridocoro、江之島日落", "THE KNOT 自助早餐": "THE KNOT 自助早餐", "MORETHAN TAPAS LOUNGE，約 ¥3,000/人": "MORETHAN TAPAS LOUNGE，大約 ¥3,000/位", "Cafe Yoridocoro 稻村ヶ崎": "Cafe Yoridocoro 稻村ヶ崎", "乾物定食，11:00 開門就到": "乾物定食，11:00 一開門就到", "見晴亭": "見晴亭", "抹茶甜點或釜揚魩仔魚丼，只收現金": "抹茶甜品或者釜揚白飯魚丼，只收現金", "鮨 岩瀬（西新宿）": "鮨 岩瀬（西新宿）", "omakase 晚餐 ¥30,250/人": "omakase 晚餐 ¥30,250/位", "江之島・鎌倉周遊券 ¥1,640/人（新宿出發，含江之電無限搭）": "江之島・鎌倉周遊券 ¥1,640/位（新宿出發，包江之電任搭）", "江之島岩屋 ¥500/人": "江之島岩屋 ¥500/位", "見晴亭 L.O. 16:30、只收現金": "見晴亭 L.O. 16:30、只收現金", "岩屋冬季 15:30 前入場": "岩屋冬天要 15:30 前入場", "1 月沒有生魩仔魚": "1 月冇生白飯魚", "飯店早餐": "酒店早餐", "MORETHAN TAPAS LOUNGE 自助早餐。": "MORETHAN TAPAS LOUNGE 自助早餐。", "飯店 → 小田急新宿站": "酒店 → 小田急新宿站", "步行約 15 分，或大江戶線坐 1 站到新宿。在小田急售票機買周遊券。": "行大約 15 分鐘，或者大江戶線搭 1 個站去新宿。喺小田急售票機買周遊券。", "新宿 → 藤澤 → 鎌倉高校前": "新宿 → 藤澤 → 鎌倉高校前", "小田急快速急行到藤澤約 55 分，轉江之電約 20 分。": "小田急快速急行去藤澤大約 55 分鐘，轉江之電大約 20 分鐘。", "小田急|約 55 分|周遊券": "小田急|大約 55 分鐘|周遊券", "江之電|約 20 分|周遊券": "江之電|大約 20 分鐘|周遊券", "鎌倉高校前平交道 → 七里濱": "鎌倉高校前平交道 → 七里濱", "早上人少。沿海邊往稻村ヶ崎方向散步約 30–40 分，天氣好看得到富士山。": "朝早人少。沿住海邊向稻村ヶ崎方向散步大約 30–40 分鐘，天氣好睇到富士山。", "Cafe Yoridocoro 稻村ヶ崎店": "Cafe Yoridocoro 稻村ヶ崎店", "招牌乾物定食，靠窗座位看得到江之電經過。": "招牌乾物定食，坐窗邊睇到江之電經過。", "稻村ヶ崎 → 江ノ島": "稻村ヶ崎 → 江ノ島", "江之電約 10 分，出站步行 15 分到弁天橋。": "江之電大約 10 分鐘，出站行 15 分鐘去弁天橋。", "江之電|約 10 分|周遊券": "江之電|大約 10 分鐘|周遊券", "弁天橋 → 江島神社 → Samuel Cocking 苑": "弁天橋 → 江島神社 → Samuel Cocking 苑", "島上多坡道和階梯，穿好走的鞋。": "島上好多斜路同樓梯，記得著好行嘅鞋。", "江之島岩屋": "江之島岩屋", "冬季 9:00–16:00，15:30 前入場，成人 ¥500。": "冬天 9:00–16:00，15:30 前入場，成人 ¥500。", "面向相模灣的老食堂。點抹茶甜點，或釜揚魩仔魚丼當早晚餐。": "對住相模灣嘅老食堂。叫個抹茶甜品，或者釜揚白飯魚丼當早啲食嘅晚餐。", "稚兒之淵看夕陽": "稚兒之淵睇日落", "就在見晴亭下方的岩場，日落約 16:50，天氣好能看到富士山剪影。": "就喺見晴亭下面嘅石灘，日落大約 16:50，天氣好睇到富士山剪影。", "江之島 → 新宿": "江之島 → 新宿", "步行約 25–30 分到片瀨江之島站，搭小田急回新宿約 75 分。": "行大約 25–30 分鐘去片瀨江之島站，搭小田急返新宿大約 75 分鐘。", "步行 30 分": "行 30 分鐘", "小田急|約 75 分|周遊券": "小田急|大約 75 分鐘|周遊券", "鮨 岩瀬": "鮨 岩瀬", "西新宿 3 丁目，新宿站步行 7 分。最晚 21:30 入店，週一與第 1、3、5 個週日公休。": "西新宿 3 丁目，新宿站行 7 分鐘。最遲 21:30 入座，星期一同每月第 1、3、5 個星期日休息。", "回飯店": "返酒店", "步行約 15 分。": "行大約 15 分鐘。", "箱根": "箱根", "箱根環線，入住三井": "箱根環線，入住三井", "HOTEL THE MITSUI HAKONE（小涌谷站步行 2 分）": "HOTEL THE MITSUI HAKONE（小涌谷站行 2 分鐘）", "7:00 吃完出發": "7:00 食完出發", "大涌谷咖哩 ¥1,650 起＋黑蛋": "大涌谷咖喱 ¥1,650 起＋黑蛋", "成川美術館 季節風": "成川美術館 季節風", "看蘆之湖與富士山，抹茶和菓子套餐": "睇住蘆之湖同富士山，抹茶和菓子套餐", "三渓 會席": "三渓 會席", "HOTEL THE MITSUI HAKONE 1F，僅限住客預約": "HOTEL THE MITSUI HAKONE 1 樓，只限住客預約", "箱根周遊券 2 日 ¥7,100/人（新宿出發）": "箱根周遊券 2 日 ¥7,100/位（新宿出發）", "浪漫特快特急券 ¥1,150/人（網路）": "浪漫特快特急券 ¥1,150/位（網上買）", "成川美術館 ¥1,500（持周遊券折 ¥200）": "成川美術館 ¥1,500（有周遊券減 ¥200）", "大行李寄放 THE KNOT，只帶一晚的包": "大行李寄存喺 THE KNOT，只帶一晚嘅袋", "纜車桃源台–大涌谷段停駛，改搭代行巴士": "纜車桃源台至大涌谷段停駛，改搭代行巴士", "Thermal Spring 要穿泳衣，記得帶": "Thermal Spring 要著泳衣，記得帶", "帶小包步行 15 分，或大江戶線都廳前 → 新宿 1 站。大行李請飯店保管到 1/17。": "拎住細袋行 15 分鐘，或者大江戶線由都廳前搭 1 個站去新宿。大行李請酒店保管到 1/17。", "新宿 → 箱根湯本": "新宿 → 箱根湯本", "浪漫特快約 85 分，買周遊券（2 日）。": "浪漫特快大約 85 分鐘，買周遊券（2 日）。", "浪漫特快|約 85 分|周遊券＋特急券": "浪漫特快|大約 85 分鐘|周遊券＋特急券", "箱根湯本 → 小涌谷": "箱根湯本 → 小涌谷", "先搭登山電車到小涌谷，把包寄放在飯店櫃台，再回車站繼續上山。": "先搭登山電車去小涌谷，將個袋寄存喺酒店櫃位，再返車站繼續上山。", "箱根登山電車|約 35 分|周遊券": "箱根登山電車|大約 35 分鐘|周遊券", "小涌谷 → 強羅 → 早雲山 → 大涌谷": "小涌谷 → 強羅 → 早雲山 → 大涌谷", "登山電車到強羅，換纜索車到早雲山，再搭空中纜車到大涌谷。": "登山電車去強羅，轉登山纜車去早雲山，再搭空中纜車去大涌谷。", "登山電車 10 分": "登山電車 10 分鐘", "纜索車 10 分": "登山纜車 10 分鐘", "空中纜車 約 8 分": "空中纜車 大約 8 分鐘", "大涌谷站 2F，10:30–16:00（L.O. 15:30），不能訂位。之後到旁邊的店買黑蛋。": "大涌谷站 2 樓，10:30–16:00（L.O. 15:30），唔收訂位。食完去隔籬間舖買黑蛋。", "大涌谷 → 桃源台": "大涌谷 → 桃源台", "纜車這段 1/12–2/26 停駛，搭代行巴士（周遊券可用）。": "呢段纜車 1/12–2/26 停駛，搭代行巴士（周遊券用得）。", "代行巴士|約 20 分*|周遊券": "代行巴士|大約 20 分鐘*|周遊券", "桃源台 → 元箱根": "桃源台 → 元箱根", "箱根海賊船。": "箱根海盜船。", "海賊船|約 40 分|周遊券": "海盜船|大約 40 分鐘|周遊券", "成川美術館": "成川美術館", "9:00–17:00。展望廳一整面玻璃看蘆之湖、平和鳥居和富士山。": "9:00–17:00。展望廳成幅玻璃望到蘆之湖、平和鳥居同富士山。", "ティーラウンジ 季節風": "ティーラウンジ 季節風", "美術館內，10:00–16:30（L.O. 16:15），點抹茶配老店和菓子，建議帶現金。": "喺美術館入面，10:00–16:30（L.O. 16:15），叫抹茶配老字號和菓子，建議帶現金。", "元箱根港 → 小涌谷站": "元箱根港 → 小涌谷站", "箱根登山巴士 H 路線（國道 1 號經由）。": "箱根登山巴士 H 線（經國道 1 號）。", "登山巴士|約 25 分*|周遊券": "登山巴士|大約 25 分鐘*|周遊券", "HOTEL THE MITSUI HAKONE 入住": "HOTEL THE MITSUI HAKONE Check-in", "2026/12/15 開幕。每間客房都有天然溫泉浴池；Thermal Spring 要穿泳衣。入住 15:00、退房 12:00。": "2026/12/15 開幕。每間房都有天然溫泉浴池；Thermal Spring 要著泳衣。15:00 check-in、12:00 check-out。", "17:00–22:00，套餐最後點餐 20:30。訂房時一起訂。": "17:00–22:00，套餐最後點餐 20:30。訂房嗰陣一齊訂。", "15:00–23:00，招牌調酒 ¥3,000 起。": "15:00–23:00，招牌雞尾酒 ¥3,000 起。", "富士山": "富士山", "平和鳥居、自駕看富士山、29 Terrace 燒肉": "平和鳥居、自駕睇富士山、29 Terrace 燒肉", "RIVERINE 自助早餐": "RIVERINE 自助早餐", "7:00–11:00，看淺間山": "7:00–11:00，睇住淺間山", "馬飼野牧場 農場餐廳": "馬飼野牧場 農場餐廳", "11:00–15:00，在地食材": "11:00–15:00，本地食材", "牧場霜淇淋或牧場布丁": "牧場軟雪糕或者牧場布甸", "布丁 ¥340": "布甸 ¥340", "焼肉 29 Terrace 代代木本店": "燒肉 29 Terrace 代代木本店", "招牌厚切蔥鹽牛舌、A5 銘柄和牛": "招牌厚切蔥鹽牛脷、A5 名牌和牛", "箱根周遊券第 2 天（小涌谷 → 元箱根）": "箱根周遊券第 2 日（小涌谷 → 元箱根）", "東海巴士 元箱根港 → 三島站（現場付費*）": "東海巴士 元箱根港 → 三島站（車上付款*）", "豐田租車 三島新幹線口 6 小時 ¥6,160 起": "豐田租車 三島新幹線口 6 個鐘 ¥6,160 起", "新幹線 三島 → 品川": "新幹線 三島 → 品川", "國際駕照（台灣駕照要辦日文譯本）": "國際車牌（台灣車牌要辦日文譯本）", "訂車加選雪胎與 ETC 卡": "訂車時加揀雪胎同 ETC 卡", "牧場冬季週三、四公休，週日有開": "牧場冬天星期三、四休息，星期日有開", "客房溫泉晨浴": "房間溫泉朝早浸", "RIVERINE 早餐": "RIVERINE 早餐", "主館 2F 自助式早餐。": "主樓 2 樓自助早餐。", "小涌谷站 → 元箱根港": "小涌谷站 → 元箱根港", "退房後搭登山巴士 H 路線。": "Check-out 之後搭登山巴士 H 線。", "箱根神社 平和鳥居": "箱根神社 平和鳥居", "元箱根港步行 10 分。早上排隊最短。": "元箱根港行 10 分鐘。朝早排隊最短。", "元箱根港 → 三島站": "元箱根港 → 三島站", "東海巴士約 1 小時，現場用 IC 卡或現金付費。": "東海巴士大約 1 個鐘，車上用 IC 卡或者現金俾錢。", "東海巴士|約 60 分|現付*": "東海巴士|大約 60 分鐘|車上付款*", "三島站取車 → 馬飼野牧場": "三島站攞車 → 馬飼野牧場", "豐田租車三島新幹線口店（北口步行 2 分，8:00–20:00）。長泉沼津 IC → 新東名 → 新富士 IC → 西富士道路，約 1 小時。": "豐田租車三島新幹線口店（北口行 2 分鐘，8:00–20:00）。長泉沼津 IC → 新東名 → 新富士 IC → 西富士道路，大約 1 個鐘。", "租車|約 60 分|高速費*": "租車|大約 60 分鐘|高速費*", "牧場農場餐廳午餐": "牧場農場餐廳午餐", "2025 年翻新，用在地食材。": "2025 年翻新，用本地食材。", "馬飼野牧場": "馬飼野牧場", "冬季門票 ¥1,000，最晚 16:00 入場。拍鞦韆與富士山、擠牛奶體驗（免費）。": "冬天入場費 ¥1,000，最遲 16:00 入場。影鞦韆同富士山、擠牛奶體驗（免費）。", "牧場霜淇淋／牧場布丁": "牧場軟雪糕／牧場布甸", "牛奶也可以買瓶裝帶走。": "仲可以買樽裝牛奶帶走。", "牧場 → 三島站還車": "牧場 → 三島站還車", "約 1 小時，加滿油再還。天黑前下高原。": "大約 1 個鐘，入滿油先還車。天黑前落返山。", "租車|約 60 分": "租車|大約 60 分鐘", "三島 → 品川 → 新宿": "三島 → 品川 → 新宿", "新幹線ひかり約 35 分（こだま約 45 分），品川換 JR 山手線到新宿約 20 分。": "新幹線ひかり大約 35 分鐘（こだま大約 45 分鐘），喺品川轉 JR 山手線去新宿大約 20 分鐘。", "東海道新幹線|約 35 分": "東海道新幹線|大約 35 分鐘", "山手線|約 20 分": "山手線|大約 20 分鐘", "回 THE KNOT 入住、取行李": "返 THE KNOT Check-in、攞行李", "都廳前 → 代代木": "都廳前 → 代代木", "大江戶線往六本木方向，第 2 站，約 5 分；出站步行約 5 分（JR 代代木站東口步行 3 分）。": "大江戶線往六本木方向，第 2 個站，大約 5 分鐘；出站行大約 5 分鐘（JR 代代木站東口行 3 分鐘）。", "都營大江戶線|約 5 分|Suica": "都營大江戶線|大約 5 分鐘|Suica", "A5 銘柄和牛燒肉，招牌是厚切蔥鹽牛舌。推薦「特上 29 コース」13 道 ¥9,000，有焼きしゃぶサーロイン和 A5 菲力。週末晚市 16:00 開始，餐點 L.O. 22:00，另收每人 ¥600 的小菜費。": "A5 名牌和牛燒肉，招牌係厚切蔥鹽牛脷。推介「特上 29 コース」13 道菜 ¥9,000，有燒涮西冷同 A5 牛柳。週末晚市 16:00 開始，食物 L.O. 22:00，另收每位 ¥600 前菜費。", "代代木 → 都廳前": "代代木 → 都廳前", "大江戶線約 5 分回飯店。": "大江戶線大約 5 分鐘返酒店。", "都營大江戶線|約 5 分": "都營大江戶線|大約 5 分鐘", "哈利波特": "哈利波特", "豪德寺招財貓、哈利波特、和ノ音": "豪德寺招財貓、哈利波特、和ノ音", "影城 Backlot Café": "影城 Backlot Café", "學院主題套餐；或入口處 Food Hall": "學院主題套餐；或者入口嘅 Food Hall", "奶油啤酒＋浪花家總本店鯛魚燒": "牛油啤酒＋浪花家總本店鯛魚燒", "鯛魚燒週一有開，週二公休": "鯛魚燒星期一有開，星期二休息", "和ノ音 WaNote": "和ノ音 WaNote", "YAEN Course ¥50,000/人": "YAEN Course ¥50,000/位", "哈利波特影城門票（官網，10:30 場）": "哈利波特影城門票（官網，10:30 嗰場）", "其餘用 Suica": "其他用 Suica", "和ノ音 7 天內取消收 100%": "和ノ音 7 日內取消收足 100%", "遲到超過 15 分鐘可能被取消": "遲到超過 15 分鐘可能會被取消", "新宿 → 豪德寺": "新宿 → 豪德寺", "小田急「各停」才停豪德寺，約 15 分，出站步行 10–15 分。": "小田急「各停」先停豪德寺，大約 15 分鐘，出站行 10–15 分鐘。", "小田急各停|約 15 分|Suica": "小田急各停|大約 15 分鐘|Suica", "豪德寺 招財貓": "豪德寺 招財貓", "6:00–17:00 開放、免費；寺務所 8:00 開始販售招財貓。": "6:00–17:00 開放、免費；寺務所 8:00 開始賣招財貓。", "豪德寺 → 新宿 → 豐島園": "豪德寺 → 新宿 → 豐島園", "小田急回新宿，換大江戶線往光が丘方向，直達豐島園。": "小田急返新宿，轉大江戶線往光が丘方向，直達豐島園。", "小田急 15 分": "小田急 15 分鐘", "大江戶線 約 25 分": "大江戶線 大約 25 分鐘", "哈利波特影城": "哈利波特影城", "華納兄弟工作室之旅，預留 4–5 小時。": "華納兄弟工作室之旅，預留 4–5 個鐘。", "Backlot Café 午餐": "Backlot Café 午餐", "在影城中段，有四學院主題套餐；也可以回入口處的 Food Hall。": "喺影城中段，有四個學院主題套餐；都可以返入口嘅 Food Hall。", "Butterbeer Bar 奶油啤酒": "Butterbeer Bar 牛油啤酒", "世界最大的奶油啤酒吧，杯子可以帶走。": "全世界最大嘅牛油啤酒吧，杯可以帶走。", "豐島園 → 麻布十番": "豐島園 → 麻布十番", "大江戶線到都廳前換往六本木方向的車，約 40 分。": "大江戶線去都廳前轉往六本木方向嘅車，大約 40 分鐘。", "大江戶線|約 40 分|Suica": "大江戶線|大約 40 分鐘|Suica", "浪花家總本店": "浪花家總本店", "元祖鯛魚燒，11:00–19:00，週二與第 3 個週三公休。": "元祖鯛魚燒，11:00–19:00，星期二同每月第 3 個星期三休息。", "和牛 omakase 搭配投影。麻布十番站步行 4 分，另有 20:30 場。": "和牛 omakase 配投影。麻布十番站行 4 分鐘，另外有 20:30 嗰場。", "麻布十番 → 都廳前": "麻布十番 → 都廳前", "大江戶線往新宿方向，約 15 分。": "大江戶線往新宿方向，大約 15 分鐘。", "大江戶線|約 15 分": "大江戶線|大約 15 分鐘", "東京鐵塔": "東京鐵塔", "東京鐵塔晨拍、牛舌午餐、回程": "東京鐵塔朝早影相、牛脷午餐、返程", "拍完回飯店，咖啡配麵包，吃少一點": "影完相返酒店，咖啡配麵包，食少啲", "牛たんの檸檬 總本店": "牛たんの檸檬 總本店", "11:30 開門第一輪，極み厚切り牛舌定食": "11:30 一開門第一輪，極み厚切牛脷定食", "成田 T2 機場咖啡": "成田 T2 機場咖啡", "CX521 機上餐": "CX521 飛機餐", "16:50 起飛": "16:50 起飛", "N'EX 往返票回程": "N'EX 來回票回程", "JR 新宿站西口大型投幣置物櫃（約 ¥700–1,000*）": "JR 新宿站西口大型投幣儲物櫃（大約 ¥700–1,000*）", "Suica 餘額可在機場便利商店用完": "Suica 餘額可以喺機場便利店用晒", "先退房、寄放行李再出門": "先 check-out、寄存行李再出門", "牛たんの檸檬不定休，前一週確認；定食 60 分鐘制": "牛たんの檸檬冇固定休息日，前一個禮拜確認；定食限時 60 分鐘", "每人只能託運 1 件": "每人只可以寄 1 件行李", "退房、行李寄放櫃台": "Check-out、行李寄存櫃位", "退房時間 10:00，先退房比較從容。": "10:00 check-out，早啲 check-out 從容啲。", "都廳前 → 赤羽橋": "都廳前 → 赤羽橋", "大江戶線往六本木方向，約 20 分。": "大江戶線往六本木方向，大約 20 分鐘。", "大江戶線|約 20 分|Suica": "大江戶線|大約 20 分鐘|Suica", "東京鐵塔正下方": "東京鐵塔正下面", "早上光線柔和、遊客少。": "朝早光線柔和、遊客少。", "芝公園 4 號地": "芝公園 4 號地", "御成門側，樹林盡頭看鐵塔的經典機位。": "御成門嗰邊，喺樹林盡頭睇鐵塔嘅經典機位。", "增上寺": "增上寺", "三解脫門與大殿前，寺廟加鐵塔的構圖；寺在鐵塔東側，早上順光。": "三解脫門同大殿前面，寺廟加鐵塔嘅構圖；間寺喺鐵塔東面，朝早順光。", "大門或赤羽橋 → 都廳前": "大門或者赤羽橋 → 都廳前", "大江戶線約 25 分。": "大江戶線大約 25 分鐘。", "大江戶線|約 25 分": "大江戶線|大約 25 分鐘", "咖啡配一個麵包就好，留胃給牛舌。": "咖啡配一個麵包就夠，留肚食牛脷。", "飯店 → 新宿站西口": "酒店 → 新宿站西口", "取行李，大江戶線都廳前 → 新宿 1 站（或走地下通道約 15 分），行李放進 JR 新宿站西口的大型投幣置物櫃（牛舌店在地下室，不適合拖大行李）。": "攞行李，大江戶線由都廳前搭 1 個站去新宿（或者行地下通道大約 15 分鐘），行李放入 JR 新宿站西口嘅大型投幣儲物櫃（牛脷舖喺地庫，唔方便拖大行李）。", "置物櫃|約 ¥700–1,000*": "儲物櫃|大約 ¥700–1,000*", "11:30 開門前到，排第一輪，12:15 前吃完。點「極み厚切り牛舌定食」配檸檬，定食 60 分鐘制。西新宿 7-16-12 YS 大樓 B1，新宿站西口步行約 8 分。": "11:30 開門前到，排第一輪，12:15 前食完。叫「極み厚切牛脷定食」配檸檬，定食限時 60 分鐘。西新宿 7-16-12 YS 大廈 B1，新宿站西口行大約 8 分鐘。", "新宿 → 成田 T2（N'EX）": "新宿 → 成田 T2（N'EX）", "走回新宿站取行李。新宿平日往成田的班次：12:08、12:38、13:08，搭 12:38 約 13:55 到 T2；備案 13:08 約 14:25 到。": "行返新宿站攞行李。新宿平日去成田嘅班次：12:08、12:38、13:08，搭 12:38 大約 13:55 到 T2；後備 13:08 大約 14:25 到。", "N'EX|約 75–80 分|往返票": "N'EX|大約 75–80 分鐘|來回票", "成田 T2 報到": "成田 T2 Check-in", "起飛前約 3 小時到；可先線上報到。": "起飛前大約 3 個鐘到；可以先網上 check-in。", "CX521 飛香港": "CX521 飛香港", "國泰航空|5 小時 20 分": "國泰航空|5 個鐘 20 分鐘", "現在": "而家", "訂房時一併訂 1/16 三渓會席（餐廳僅限住客預約）": "訂房時一齊訂 1/16 三渓會席（餐廳只限住客預約）", "THE KNOT TOKYO Shinjuku 1/14–16、1/17–19": "THE KNOT TOKYO Shinjuku 1/14–16、1/17–19", "註明 1/16 寄放大行李一晚": "註明 1/16 寄存大行李一晚", "哈利波特影城 1/18 10:30": "哈利波特影城 1/18 10:30", "只在官網購買": "只可以喺官網買", "和ノ音 WaNote 1/18 17:30": "和ノ音 WaNote 1/18 17:30", "暫定預約，48 小時內確認；8 天前可免費取消": "暫定預約，48 個鐘內確認；8 日前可以免費取消", "29 Terrace 代代木本店 1/17 19:00": "29 Terrace 代代木本店 1/17 19:00", "官網或 TableCheck 線上訂位": "官網或者 TableCheck 網上訂位", "鮨 岩瀬 1/15 20:00": "鮨 岩瀬 1/15 20:00", "OMAKASE 可英文訂位": "OMAKASE 可以用英文訂位", "六本木 魚輝 1/14 20:00": "六本木 魚輝 1/14 20:00", "TableCheck 可訂；訂不到改 MEAT肉男MAN": "TableCheck 訂得；訂唔到改去 MEAT肉男MAN", "前一週": "前一個禮拜", "牛たんの檸檬 1/19 11:30": "牛たんの檸檬 1/19 11:30", "不定休，確認當天有開；可在 TableCheck 預約": "冇固定休息日，確認當日有開；可以喺 TableCheck 預約", "12 月": "12 月", "東京シティビュー 1/14 18:30": "東京シティビュー 1/14 18:30", "官網日時指定券": "官網指定時段門票", "浪漫特快 1/16 8:30": "浪漫特快 1/16 8:30", "乘車日前 1 個月 10:00 開賣": "乘車日前 1 個月 10:00 開賣", "豐田租車 三島新幹線口 1/17": "豐田租車 三島新幹線口 1/17", "外國駕照專用頁面，加雪胎、ETC、NOC 補償": "用外國車牌專用頁面，加雪胎、ETC、NOC 保障", "國際駕照或日文譯本": "國際車牌或者日文譯本", "澳洲駕照辦 IDP；台灣駕照辦日文譯本": "澳洲車牌辦 IDP；台灣車牌辦日文譯本", "N'EX 往返票": "N'EX 來回票", "網路預購，抵達成田換票": "網上預先買，到成田換票", "出發前": "出發前", "入境與海關資料": "入境同海關資料", "現金 ¥30,000": "現金 ¥30,000", "見晴亭、季節風、寺廟、巴士": "見晴亭、季節風、寺廟、巴士", "泳衣": "泳衣", "三井 Thermal Spring 需穿泳衣": "三井 Thermal Spring 要著泳衣", "確認大涌谷、馬飼野牧場、見晴亭營業": "確認大涌谷、馬飼野牧場、見晴亭有開", "都營大江戶線約 10 分，六本木站出站步行約 5 分到魚輝（六本木 7 丁目，近東京中城）。": "都營大江戶線大約 10 分鐘，六本木站出閘行大約 5 分鐘去魚輝（六本木 7 丁目，近東京中城）。", "魚輝 → 六本木之丘": "魚輝 → 六本木之丘", "步行約 10 分。": "行大約 10 分鐘。", "森大樓 52F，天花板 11 公尺高的全玻璃室內展望台，正對東京鐵塔，夜景最美。10:00–22:00（最後入館 21:30），採日時指定券，訂 20:30 場。": "森大廈 52 樓，樓底 11 米高嘅全玻璃室內展望台，正對東京鐵塔，夜景最靚。10:00–22:00（最後入場 21:30），要預約時段，訂 20:30 嗰場。", "展望台採日時指定，先在官網訂 20:30 場": "展望台要預約時段，記得上官網訂 20:30 嗰場", "新宿逛街、魚輝晚餐、六本木之丘夜景": "新宿行街、魚輝晚餐、六本木之丘夜景", "東京シティビュー 1/14 20:30": "東京シティビュー 1/14 20:30", "六本木 魚輝 1/14 18:30": "六本木 魚輝 1/14 18:30", "鮨 岩瀬 1/15 19:30": "鮨 岩瀬 1/15 19:30"}};
+const UI={"zh": {"h1": "東京＋箱根 6 天 5 夜", "people": "2 人", "out": "去", "arr": "13:10 抵成田 T2", "back": "回", "dep": "16:50 成田 T2 起飛", "hotels": "THE KNOT TOKYO Shinjuku 4 晚 · HOTEL THE MITSUI HAKONE 1 晚", "check": "預約清單", "all": "全部", "move": "交通", "food": "吃喝", "see": "景點", "eat": "用餐", "cafe": "咖啡", "stay": "住宿", "eatT": "今天吃什麼", "tixT": "今天的票券", "stayT": "住宿", "tipsT": "提醒", "早餐": "早餐", "午餐": "午餐", "下午茶": "下午茶", "晚餐": "晚餐", "done": "完成", "note": "勾選狀態只存在這台裝置的瀏覽器。", "foot": "資料查詢日 2026/11/24。標 * 的金額與時間是估計；班次、營業時間出發前一週請再確認。", "map": "地圖 ↗", "filter": "篩選", "view": "檢視", "wd": ["日", "一", "二", "三", "四", "五", "六"], "paren": 1, "doc": "東京箱根行程", "lang": "zh-Hant"}, "en": {"h1": "Tokyo + Hakone, 6 days 5 nights", "people": "2 travellers", "out": "Out", "arr": "arr. Narita T2 13:10", "back": "Back", "dep": "dep. Narita T2 16:50", "hotels": "THE KNOT TOKYO Shinjuku 4 nights · HOTEL THE MITSUI HAKONE 1 night", "check": "Bookings", "all": "All", "move": "Transport", "food": "Food", "see": "Sights", "eat": "Meal", "cafe": "Café", "stay": "Stay", "eatT": "Today's meals", "tixT": "Today's tickets", "stayT": "Where you stay", "tipsT": "Reminders", "早餐": "Breakfast", "午餐": "Lunch", "下午茶": "Afternoon tea", "晚餐": "Dinner", "done": "done", "note": "Ticks are saved only in this browser on this device.", "foot": "Researched 24 Nov 2026. Prices and times marked * are estimates; recheck timetables and opening hours a week before you go.", "map": "Map ↗", "filter": "Filter", "view": "View", "wd": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "paren": 0, "doc": "Tokyo Hakone trip", "lang": "en"}, "yue": {"h1": "東京＋箱根 6 日 5 夜", "people": "2 個人", "out": "去", "arr": "13:10 到成田 T2", "back": "返", "dep": "16:50 成田 T2 起飛", "hotels": "THE KNOT TOKYO Shinjuku 4 晚 · HOTEL THE MITSUI HAKONE 1 晚", "check": "預約清單", "all": "全部", "move": "交通", "food": "飲食", "see": "景點", "eat": "食飯", "cafe": "咖啡", "stay": "住宿", "eatT": "今日食乜", "tixT": "今日嘅票", "stayT": "住宿", "tipsT": "提提你", "早餐": "早餐", "午餐": "午餐", "下午茶": "下午茶", "晚餐": "晚餐", "done": "搞掂", "note": "剔咗嘅狀態只會存喺呢部機嘅瀏覽器。", "foot": "資料查詢日 2026/11/24。標 * 嘅價錢同時間係估計；班次、營業時間出發前一個禮拜請再確認。", "map": "地圖 ↗", "filter": "篩選", "view": "檢視", "wd": ["日", "一", "二", "三", "四", "五", "六"], "paren": 1, "doc": "東京箱根行程", "lang": "zh-HK"}};
+const UX={
+zh:{who:'Mori & Eugene 的日本旅行',brand:'Mori & Eugene 的旅行手帳',nHome:'首頁',nFlights:'航班',nDays:'行程',nTodo:'待辦',nStay:'住宿',tagline:'2027/1/14 – 1/19 · 兩個人的 6 天 5 夜 · 新宿、江之島、箱根、富士山',cdLabel:'距離出發還有',cdSub:'CX138 · 1/13 22:20 雪梨起飛',u:['天','時','分'],gone:'旅程開始了，玩得開心！',daysT:'每日行程',todoT:'預約待辦',must:'必去',out:'去程',ret:'回程',seat:'座位',bag:'託運 1 件',cls:'經濟艙 Light',hk:'香港停留 1/19 – 2/7',SYD:'雪梨',HKG:'香港',NRT:'東京成田',addr:'地址',dates:'日期',cin:'入住',cout:'退房',getTo:'交通',notes:'備註'},
+en:{who:'Mori & Eugene’s Japan trip',brand:'Mori & Eugene’s trip book',nHome:'Home',nFlights:'Flights',nDays:'Itinerary',nTodo:'To-do',nStay:'Stay',tagline:'14–19 Jan 2027 · 6 days, just the two of us · Shinjuku, Enoshima, Hakone, Mt Fuji',cdLabel:'Until we leave',cdSub:'CX138 · departs Sydney 22:20, 13 Jan',u:['days','hrs','min'],gone:'The trip has started. Have fun!',daysT:'Daily plan',todoT:'Booking to-do',must:'Must-see',out:'Outbound',ret:'Return',seat:'Seat',bag:'1 checked bag',cls:'Economy Light',hk:'Hong Kong stay 19 Jan – 7 Feb',SYD:'Sydney',HKG:'Hong Kong',NRT:'Tokyo Narita',addr:'Address',dates:'Dates',cin:'Check-in',cout:'Check-out',getTo:'Getting there',notes:'Notes'},
+yue:{who:'Mori 同 Eugene 嘅日本之旅',brand:'Mori 同 Eugene 嘅旅行手帳',nHome:'主頁',nFlights:'航班',nDays:'行程',nTodo:'待辦',nStay:'住宿',tagline:'2027/1/14 – 1/19 · 兩個人嘅 6 日 5 夜 · 新宿、江之島、箱根、富士山',cdLabel:'距離出發仲有',cdSub:'CX138 · 1/13 22:20 由悉尼起飛',u:['日','個鐘','分鐘'],gone:'旅程開始喇，玩得開心啲！',daysT:'每日行程',todoT:'預約待辦',must:'必去',out:'去程',ret:'返程',seat:'座位',bag:'寄艙 1 件',cls:'經濟艙 Light',hk:'喺香港留 1/19 – 2/7',SYD:'悉尼',HKG:'香港',NRT:'東京成田',addr:'地址',dates:'日期',cin:'Check-in',cout:'Check-out',getTo:'點去',notes:'備註'}};
+for(const k in UX)Object.assign(UI[k],UX[k]);
+const FLIGHTS=[
+ {dir:'out',no:'CX138',from:'SYD',to:'HKG',dt:'01-13',t1:'22:20',t2:'04:25',d2:'01-14',dur:'9h 05m',seat:'61K'},
+ {dir:'out',no:'CX526',from:'HKG',to:'NRT',dt:'01-14',t1:'08:15',t2:'13:10',d2:'01-14',dur:'3h 55m',seat:'61K'},
+ {dir:'ret',no:'CX521',from:'NRT',to:'HKG',dt:'01-19',t1:'16:50',t2:'21:10',d2:'01-19',dur:'5h 20m',seat:'55K'},
+ {dir:'ret',no:'CX111',from:'HKG',to:'SYD',dt:'02-07',t1:'19:00',t2:'07:15',d2:'02-08',dur:'9h 15m',seat:'62A'}];
+const HOTELS=[
+ {name:'THE KNOT TOKYO Shinjuku',map:'THE KNOT TOKYO Shinjuku',icon:'city',
+  zh:{sub:'西新宿 · 4 晚',dates:'1/14–1/16、1/17–1/19',addr:'東京都新宿區西新宿 4-31-1',get:'都營大江戶線都廳前站步行約 5 分；JR 新宿站西口步行約 14 分',cin:'15:00',cout:'10:00',notes:'1F MORETHAN BAKERY；自助早餐在 MORETHAN TAPAS LOUNGE。1/16 去箱根時大行李寄放這裡。'},
+  en:{sub:'Nishi-Shinjuku · 4 nights',dates:'14–16 Jan, 17–19 Jan',addr:'4-31-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo',get:'5 min walk from Tochomae Station (Toei Oedo Line); about 14 min from JR Shinjuku West Exit',cin:'15:00',cout:'10:00',notes:'MORETHAN BAKERY on 1F; breakfast buffet at MORETHAN TAPAS LOUNGE. Leave big luggage here on 16 Jan for the Hakone night.'},
+  yue:{sub:'西新宿 · 4 晚',dates:'1/14–1/16、1/17–1/19',addr:'東京都新宿區西新宿 4-31-1',get:'都營大江戶線都廳前站行大約 5 分鐘；JR 新宿站西口行大約 14 分鐘',cin:'15:00',cout:'10:00',notes:'1 樓有 MORETHAN BAKERY；自助早餐喺 MORETHAN TAPAS LOUNGE。1/16 去箱根嗰晚大行李寄存喺度。'}},
+ {name:'HOTEL THE MITSUI HAKONE',map:'HOTEL THE MITSUI HAKONE',icon:'onsen',
+  zh:{sub:'小涌谷 · 1 晚',dates:'1/16–1/17',addr:'神奈川縣足柄下郡箱根町小涌谷字箕作沢 450-1',get:'箱根登山電車小涌谷站步行約 2 分',cin:'15:00',cout:'12:00',notes:'2026/12/15 開幕，每間客房都有天然溫泉浴池。三渓會席僅限住客預約，訂房時一起訂；Thermal Spring 要穿泳衣。'},
+  en:{sub:'Kowakudani · 1 night',dates:'16–17 Jan',addr:'450-1 Minosakusawa, Kowakudani, Hakone, Kanagawa',get:'2 min walk from Kowakudani Station (Hakone Tozan Railway)',cin:'15:00',cout:'12:00',notes:'Opened 15 Dec 2026; every room has its own natural hot-spring bath. Sankei kaiseki is for hotel guests only, so book it with the room; swimwear needed for the Thermal Spring.'},
+  yue:{sub:'小涌谷 · 1 晚',dates:'1/16–1/17',addr:'神奈川縣足柄下郡箱根町小涌谷字箕作沢 450-1',get:'箱根登山電車小涌谷站行大約 2 分鐘',cin:'15:00',cout:'12:00',notes:'2026/12/15 開幕，每間房都有天然溫泉浴池。三渓會席只限住客預約，訂房時一齊訂；Thermal Spring 要著泳衣。'}}];
+const MUST=new Set(['鎌倉高校前平交道 → 七里濱','江之島岩屋','稚兒之淵看夕陽','六本木之丘展望台 東京シティビュー','小涌谷 → 強羅 → 早雲山 → 大涌谷','桃源台 → 元箱根','成川美術館','箱根神社 平和鳥居','馬飼野牧場','豪德寺 招財貓','哈利波特影城','芝公園 4 號地']);
+const DEPART=Date.UTC(2027,0,13,11,20);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('tkhk')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('tkhk',JSON.stringify(store))}catch(e){}};
+let lang=UI[store.lang]?store.lang:'zh',filter='all',cur=DAYS.some(d=>d.id===store.day)?store.day:'day1';
+const T=x=>lang==='zh'||!x?x:(L[lang][x]??x);
+const U=k=>UI[lang][k];
+const wd=(m,d)=>U('wd')[new Date(2027,m-1,d).getDay()];
+const dlabel=d=>{const [m,dd]=d.d.split('/');const w=wd(+m,+dd);return UI[lang].paren?`${d.d}（${w}）`:`${w} ${d.d}`};
+const mapA=q=>q?`<a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${U('map')}</a>`:'';
+const mode=x=>/N'EX|新幹線|山手線|小田急|浪漫|江之電/.test(x)?'m-rail':/大江戶|日比谷/.test(x)?'m-sub':/登山|纜|巴士|海賊船/.test(x)?'m-mtn':/租車|國泰/.test(x)?'m-air':'';
+const O='class="o"';
+const VIG={
+day1:`<svg viewBox="0 0 150 96" aria-hidden="true"><rect width="150" height="96" rx="14" fill="#A8D3E6"/><g class="float"><rect ${O} x="22" y="22" width="30" height="66" rx="4" fill="#fff"/><rect ${O} x="58" y="40" width="22" height="48" rx="4" fill="#F6D27A"/></g><g ${O} fill="#F2A497"><path d="M96 88 L108 20 L120 88Z"/></g><rect ${O} x="102" y="50" width="12" height="6" fill="#fff"/><g class="rock"><path ${O} fill="#F2A497" d="M122 34 q10-14 20 0 q-10 4-20 0z"/></g></svg>`,
+day2:`<svg viewBox="0 0 150 96" aria-hidden="true"><rect width="150" height="96" rx="14" fill="#A8D3E6"/><circle ${O} cx="118" cy="26" r="12" fill="#F6D27A"/><path ${O} fill="#B9DAA5" d="M88 70 q20-26 44 0z"/><g class="bob"><rect ${O} x="12" y="50" width="70" height="22" rx="7" fill="#B9DAA5"/><rect ${O} x="12" y="50" width="70" height="10" rx="5" fill="#F6D27A"/><rect ${O} x="22" y="54" width="12" height="8" rx="2" fill="#fff"/><rect ${O} x="40" y="54" width="12" height="8" rx="2" fill="#fff"/><rect ${O} x="58" y="54" width="12" height="8" rx="2" fill="#fff"/></g><path class="o wave" fill="none" d="M0 84 q12-6 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/></svg>`,
+day3:`<svg viewBox="0 0 150 96" aria-hidden="true"><rect width="150" height="96" rx="14" fill="#A8D3E6"/><path ${O} fill="#fff" d="M60 52 L84 16 L108 52Z"/><rect x="0" y="58" width="150" height="38" fill="#A8D3E6"/><path ${O} fill="none" d="M0 58 H150"/><g ${O} fill="#F2A497"><rect x="20" y="40" width="5" height="30"/><rect x="40" y="40" width="5" height="30"/><path d="M14 34 Q32 30 51 34 V40 H14Z"/></g><g class="rock"><path ${O} fill="#F6D27A" d="M84 70 L130 70 L122 82 L92 82Z"/><line ${O} x1="107" y1="70" x2="107" y2="44"/><path ${O} fill="#F2A497" d="M109 46 L124 60 L109 64Z"/></g></svg>`,
+day4:`<svg viewBox="0 0 150 96" aria-hidden="true"><rect width="150" height="96" rx="14" fill="#A8D3E6"/><path ${O} fill="#EAF5FA" d="M38 74 L76 18 L114 74Z"/><path ${O} fill="#fff" d="M62 38 L76 18 L90 38 q-7 5-14 0 q-7 5-14 0z"/><path ${O} fill="#B9DAA5" d="M-2 76 q76-18 154 0 V98 H-2Z"/><g class="rock"><line ${O} x1="128" y1="30" x2="128" y2="66"/><line ${O} x1="140" y1="30" x2="140" y2="66"/><rect ${O} x="124" y="64" width="20" height="5" rx="2" fill="#F2A497"/></g><line ${O} x1="122" y1="30" x2="146" y2="30"/></svg>`,
+day5:`<svg viewBox="0 0 150 96" aria-hidden="true"><rect width="150" height="96" rx="14" fill="#F6D27A"/><g class="float"><circle ${O} cx="50" cy="40" r="20" fill="#fff"/><path ${O} fill="#fff" d="M34 28 L36 14 L46 22Z"/><path ${O} fill="#fff" d="M66 28 L64 14 L54 22Z"/><ellipse ${O} cx="50" cy="74" rx="22" ry="16" fill="#fff"/><rect ${O} x="34" y="56" width="32" height="6" rx="3" fill="#F2A497"/><circle cx="43" cy="40" r="3" fill="#3E3A39"/><circle cx="57" cy="40" r="3" fill="#3E3A39"/><g class="rock"><ellipse ${O} cx="76" cy="44" rx="7" ry="10" fill="#fff"/></g></g><rect ${O} x="98" y="40" width="34" height="42" rx="8" fill="#F2A497"/><path ${O} fill="#fff" d="M96 42 q4-14 19-10 q17-6 19 10z"/></svg>`,
+day6:`<svg viewBox="0 0 150 96" aria-hidden="true"><rect width="150" height="96" rx="14" fill="#A8D3E6"/><circle ${O} cx="30" cy="28" r="12" fill="#F6D27A"/><g class="float"><path ${O} fill="#F2A497" d="M62 88 L76 10 L90 88Z"/><rect ${O} x="68" y="46" width="16" height="6" fill="#fff"/><rect ${O} x="65" y="68" width="22" height="6" fill="#fff"/></g><path ${O} fill="#B9DAA5" d="M-2 82 q30-16 60 0 q46-16 94 0 V98 H-2Z"/><path ${O} fill="#fff" d="M104 70 q16-12 34 0z"/><rect ${O} x="108" y="70" width="26" height="12" fill="#F2A497"/></svg>`,
+city:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect ${O} x="8" y="12" width="20" height="38" rx="3" fill="#fff"/><rect ${O} x="28" y="22" width="20" height="28" rx="3" fill="#F6D27A"/><g fill="#3E3A39"><rect x="14" y="20" width="4" height="4"/><rect x="20" y="20" width="4" height="4"/><rect x="14" y="30" width="4" height="4"/><rect x="20" y="30" width="4" height="4"/><rect x="34" y="30" width="4" height="4"/><rect x="40" y="30" width="4" height="4"/></g></svg>`,
+onsen:`<svg viewBox="0 0 56 56" aria-hidden="true"><path ${O} fill="#fff" d="M8 34 q20 22 40 0z"/><g class="float"><path ${O} fill="none" d="M18 26 q-4-6 0-10 q4-4 0-10"/><path ${O} fill="none" d="M28 26 q-4-6 0-10 q4-4 0-10"/><path ${O} fill="none" d="M38 26 q-4-6 0-10 q4-4 0-10"/></g></svg>`};
+function chrome(){
+ document.documentElement.lang=U('lang');document.title=U('doc');
+ document.querySelectorAll('[data-i]').forEach(el=>el.textContent=U(el.dataset.i));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ const fd=s=>{const [m,d]=s.split('-').map(Number);return lang==='en'?`${wd(m,d)} ${d} ${['Jan','Feb'][m-1]}`:`${m}/${d}（${wd(m,d)}）`};
+ const tk=f=>`<article class="box ticket ${f.dir}"><div class="hd"><span>${fd(f.dt)}</span><span class="fno">${f.no}</span></div>
+  <div class="bd"><div class="port"><div class="c">${f.from}</div><div class="t">${f.t1}</div><div class="d">${U(f.from)}</div></div>
+  <svg class="plane" viewBox="0 0 20 20" aria-hidden="true"><path class="o" fill="#F6D27A" d="M3 10 H15 M11 5 L16 10 L11 15" stroke-width="2.5"/></svg>
+  <div class="port r"><div class="c">${f.to}</div><div class="t">${f.t2}${f.d2!==f.dt?'<sup>+1</sup>':''}</div><div class="d">${U(f.to)}</div></div></div>
+  <div class="ft">${U('seat')} <b>${f.seat}</b> · ${f.dur}</div></article>`;
+ $('#flightList').innerHTML=['out','ret'].map(d=>`<div class="fcol"><h3><i style="background:var(--${d==='out'?'coral':'mizu'})"></i>${U(d)}</h3>${FLIGHTS.filter(f=>f.dir===d).map(tk).join('')}</div>`).join('')+`<div class="stopnote">${U('cls')} · ${U('bag')} · ${U('hk')}</div>`;
+ $('#stayList').innerHTML=HOTELS.map(h=>{const t=h[lang];return `<article class="box hotel"><div class="hd">${VIG[h.icon]}<div><b>${esc(h.name)}</b><small>${esc(t.sub)}</small></div></div>
+  <dl><dt>${U('dates')}</dt><dd>${esc(t.dates)}</dd><dt>${U('cin')}</dt><dd>${t.cin}</dd><dt>${U('cout')}</dt><dd>${t.cout}</dd><dt>${U('addr')}</dt><dd>${esc(t.addr)} ${mapA(h.map)}</dd><dt>${U('getTo')}</dt><dd>${esc(t.get)}</dd><dt>${U('notes')}</dt><dd>${esc(t.notes)}</dd></dl></article>`}).join('');
+ renderDates();renderDay(false);renderTodo();tick();
+}
+function renderDates(){
+ $('#dates').innerHTML=DAYS.map((d,i)=>{const [m,dd]=d.d.split('/');return `<button class="date" role="tab" data-day="${d.id}" aria-current="${d.id===cur}"><small>Day ${i+1}</small><b>${lang==='en'?wd(+m,+dd)+' '+d.d:d.d+' '+wd(+m,+dd)}</b></button>`}).join('');
+}
+function renderDay(anim){
+ const i=DAYS.findIndex(d=>d.id===cur),d=DAYS[i];
+ const items=d.items.map(([t,k,h,p,r1,r2,r3])=>{
+  const isPlace=x=>x&&!/分|¥|\|/.test(x);
+  const place=k==='move'?([r3,r2].find(isPlace)||''):(r2||'');
+  const chips=k==='move'?[r1,r2,r3].filter(x=>x&&x!==place).map(x=>`<span class="${mode(x)}">${esc(T(x).replace(/\|/g,' · '))}</span>`).join(''):'';
+  return `<li class="k-${k}" data-k="${k}"><div class="tm">${t}</div><div class="box it"><span class="tag">${U(k)}</span><h4>${esc(T(h))}</h4>${MUST.has(h)?`<span class="must">${U('must')}</span>`:''}${mapA(place)}${p?`<p>${esc(T(p))}</p>`:''}${chips?`<div class="rt">${chips}</div>`:''}</div></li>`}).join('');
+ $('#dayView').innerHTML=`<div class="${anim?'bounce':''}"><div class="box dayhead"><div><div class="k">Day ${i+1} · ${dlabel(d)}</div><h3>${esc(T(d.title))}</h3></div>${VIG[d.id]}</div>
+ <div class="filters" role="group" aria-label="${U('filter')}">${['all','move','food','see'].map(v=>`<button class="chip" data-f="${v}" aria-pressed="${filter===v}">${U(v)}</button>`).join('')}</div>
+ <div class="dgrid"><ol class="tl">${items}</ol><aside class="side">
+ <div class="box panel"><h5>${U('eatT')}</h5>${d.meals.map(([a,b,c,q])=>`<div class="meal"><b>${U(a)}</b><div>${esc(T(b))}${mapA(q)}${c?`<small>${esc(T(c))}</small>`:''}</div></div>`).join('')}</div>
+ <div class="box panel"><h5>${U('tixT')}</h5><ul>${d.tickets.map(x=>`<li>${esc(T(x))}</li>`).join('')}</ul></div>
+ <div class="box panel"><h5>${U('stayT')}</h5><div>${esc(T(d.stay))}</div><h5 style="margin-top:10px">${U('tipsT')}</h5><ul>${d.tips.map(x=>`<li>${esc(T(x))}</li>`).join('')}</ul></div>
+ </aside></div></div>`;
+ applyFilter();
+}
+function applyFilter(){document.querySelectorAll('.tl li').forEach(li=>{const k=li.dataset.k;li.hidden=!(filter==='all'||filter===k||(filter==='food'&&(k==='eat'||k==='cafe')))});document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filter))}
+function renderTodo(){
+ const done=CHECK.filter((c,i)=>store['c'+i]).length;
+ $('#todoBox').innerHTML=`<p class="note">${done} / ${CHECK.length} ${U('done')}</p><div class="prog"><i style="width:${done/CHECK.length*100}%"></i></div>
+ <ul class="check">${CHECK.map(([w,a,b],i)=>`<li><label><input type="checkbox" id="c${i}" ${store['c'+i]?'checked':''}><span>${esc(T(a))}${b?`<small>${esc(T(b))}</small>`:''}</span><span class="when">${esc(T(w))}</span></label></li>`).join('')}</ul><p class="note">${U('note')}</p>`;
+}
+function tick(){
+ const ms=DEPART-Date.now();
+ if(ms<=0){$('#cd').innerHTML=`<div class="n" style="min-width:auto"><span>${U('gone')}</span></div>`;return}
+ const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+ $('#cd').innerHTML=[d,h,m].map((v,i)=>`<div class="n"><b>${v}</b><span>${U('u')[i]}</span></div>`).join('');
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-lang]');if(g){lang=g.dataset.lang;store.lang=lang;save();chrome();return}
+ const n=e.target.closest('[data-go]');if(n){document.getElementById(n.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ const dd=e.target.closest('[data-day]');if(dd){cur=dd.dataset.day;store.day=cur;save();renderDates();renderDay(true);const b=document.querySelector(`[data-day="${cur}"]`);b&&b.scrollIntoView({block:'nearest',inline:'center'});const top=$('#days').getBoundingClientRect().top;if(top<-40)$('#days').scrollIntoView();return}
+ const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;applyFilter();return}
+});
+document.addEventListener('change',e=>{if(e.target.matches('.check input')){store[e.target.id]=e.target.checked;save();renderTodo()}});
+chrome();
+setInterval(tick,30000);
+}
+</script>
+</body>
+</html>
