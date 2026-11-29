@@ -461,7 +461,7 @@ yue:{tbd:'未訂',tbdNote:'建議 1/13 16:30 前到悉尼',CBR:'坎培拉',MEL:'
 for(const k in UX)Object.assign(UI[k],UX[k]);
 const FLIGHTS=[
  {dir:'out',no:'VA268',from:'CBR',to:'MEL',dt:'01-10',t1:'14:20',t2:'15:35',d2:'01-10',dur:'1h 15m',seat:'—'},
- {dir:'out',no:'VA853',from:'MEL',to:'SYD',dt:'01-13',t1:'15:00',t2:'16:25',d2:'01-13',dur:'1h 25m',seat:'—'},
+ {dir:'out',no:'VA853',from:'MEL',to:'SYD',dt:'01-13',t1:'15:00',t2:'16:25',d2:'01-13',dur:'1h 25m',seat:'26E / 26F'},
  {dir:'out',no:'CX138',from:'SYD',to:'HKG',dt:'01-13',t1:'22:20',t2:'04:25',d2:'01-14',dur:'9h 05m',seat:'61K'},
  {dir:'out',no:'CX526',from:'HKG',to:'NRT',dt:'01-14',t1:'08:15',t2:'13:10',d2:'01-14',dur:'3h 55m',seat:'61K'},
  {dir:'ret',no:'CX521',from:'NRT',to:'HKG',dt:'01-19',t1:'16:50',t2:'21:10',d2:'01-19',dur:'5h 20m',seat:'55K'},
@@ -532,7 +532,7 @@ function chrome(){
   <div class="bd"><div class="port"><div class="c">${f.from}</div><div class="t">${f.t1||'--:--'}</div><div class="d">${U(f.from)}</div></div>
   <svg class="plane" viewBox="0 0 20 20" aria-hidden="true"><path class="o" fill="#F6D27A" d="M3 10 H15 M11 5 L16 10 L11 15" stroke-width="2.5"/></svg>
   <div class="port r"><div class="c">${f.to}</div><div class="t">${f.t2||'--:--'}${f.d2!==f.dt?'<sup>+1</sup>':''}</div><div class="d">${U(f.to)}</div></div></div>
-  <div class="ft">${f.tbd?U('tbdNote'):f.no.startsWith('VA')?f.dur:U('seat')+' <b>'+f.seat+'</b> · '+f.dur}</div></article>`;
+  <div class="ft">${f.tbd?U('tbdNote'):f.seat==='—'?f.dur:U('seat')+' <b>'+f.seat+'</b> · '+f.dur}</div></article>`;
  $('#flightList').innerHTML=['out','ret'].map(d=>`<div class="fcol"><h3><i style="background:var(--${d==='out'?'coral':'mizu'})"></i>${U(d)}</h3>${FLIGHTS.filter(f=>f.dir===d).map(tk).join('')}</div>`).join('')+`<div class="stopnote">${U('cls')} · ${U('bag')} · ${U('hk')}</div>`;
  $('#stayList').innerHTML=HOTELS.map(h=>{const t=h[lang];return `<article class="box hotel"><div class="hd">${VIG[h.icon]}<div><b>${esc(h.name)}</b><small>${esc(t.sub)}</small></div></div>
   <dl>${t.book?`<dt class="bk">${U('bookT')}</dt><dd class="booked">${esc(t.book).replace(/\n/g,'<br>')}</dd>`:''}<dt>${U('dates')}</dt><dd>${esc(t.dates)}</dd><dt>${U('cin')}</dt><dd>${t.cin}</dd><dt>${U('cout')}</dt><dd>${t.cout}</dd><dt>${U('addr')}</dt><dd>${esc(t.addr)} ${mapA(h.map)}</dd><dt>${U('getTo')}</dt><dd>${esc(t.get)}</dd><dt>${U('notes')}</dt><dd>${esc(t.notes)}</dd></dl></article>`}).join('');
