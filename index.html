@@ -601,7 +601,11 @@ const HOTELS=[
  {name:'箱根強羅 白檀 Hakone Gora Byakudan',map:'箱根強羅 白檀',icon:'onsen',
   zh:{book:'已訂好 ✓\n和室一泊二食特價方案，AUD 1,353.74\n晚餐懷石＋隔天和朝食都含在方案裡',sub:'強羅・二ノ平 · 1 晚',dates:'1/16–1/17',addr:'神奈川縣足柄下郡箱根町二ノ平 1297-5',get:'箱根登山電車小涌谷站有免費接送（車程約 5 分，要事先預約）；電話 0460-87-0010',cin:'15:00–18:00',cout:'11:00',notes:'全館 16 間房，每間都有源泉掛流露天風呂，另有大浴場。和室 10 疊附廣緣與自然園景觀露台（45㎡）。晚餐 18:00 或 19:00、早餐 8:00 或 8:30 可選。'},
   en:{book:'Booked ✓\nJapanese-style room, dinner-and-breakfast special rate, AUD 1,353.74\nKaiseki dinner and next-morning Japanese breakfast are included',sub:'Gora · Ninotaira · 1 night',dates:'16–17 Jan',addr:'1297-5 Ninotaira, Hakone, Ashigarashimo, Kanagawa',get:'Free shuttle from Kowakudani Station on the Hakone Tozan Railway (about 5 min; book ahead); phone 0460-87-0010',cin:'15:00–18:00',cout:'11:00',notes:'Only 16 rooms, each with a private open-air bath fed from the spring, plus a shared large bath. Japanese-style room with 10 tatami, veranda and nature-park deck (45㎡). Dinner at 18:00 or 19:00; breakfast at 8:00 or 8:30.'},
-  yue:{book:'已訂好 ✓\n和室包早晚餐特價方案，AUD 1,353.74\n懷石晚餐同第二朝日式早餐都包埋',sub:'強羅・二ノ平 · 1 晚',dates:'1/16–1/17',addr:'神奈川縣足柄下郡箱根町二ノ平 1297-5',get:'箱根登山電車小涌谷站有免費接送（車程大約 5 分鐘，要預早約）；電話 0460-87-0010',cin:'15:00–18:00',cout:'11:00',notes:'成間旅館得 16 間房，每間都有源泉露天風呂，另外有大浴場。和室 10 張榻榻米，有廣緣同望自然園嘅露台（45㎡）。晚餐揀 18:00 或 19:00，早餐揀 8:00 或 8:30。'}}];
+  yue:{book:'已訂好 ✓\n和室包早晚餐特價方案，AUD 1,353.74\n懷石晚餐同第二朝日式早餐都包埋',sub:'強羅・二ノ平 · 1 晚',dates:'1/16–1/17',addr:'神奈川縣足柄下郡箱根町二ノ平 1297-5',get:'箱根登山電車小涌谷站有免費接送（車程大約 5 分鐘，要預早約）；電話 0460-87-0010',cin:'15:00–18:00',cout:'11:00',notes:'成間旅館得 16 間房，每間都有源泉露天風呂，另外有大浴場。和室 10 張榻榻米，有廣緣同望自然園嘅露台（45㎡）。晚餐揀 18:00 或 19:00，早餐揀 8:00 或 8:30。'}},
+ {name:'洛碁大飯店南港館 Green World NanGang',map:'Green World NanGang Taipei',icon:'city',
+  zh:{book:'已訂好 ✓\n高級雙人房（1 張特大床），含早餐\n3 晚 AUD 331.85，1/19 扣款\n1/21 前可免費取消；已預約機場接送',sub:'台北南港 · 3 晚',dates:'1/24–1/27',addr:'台北市南港區忠孝東路 7 段 528 號',get:'桃園機場：已預約機場接送，約 1 小時',cin:'依確認信',cout:'依確認信',notes:'有行李寄存、浴缸、免費 Wi-Fi。'},
+  en:{book:'Booked ✓\nDouble Superior Room (1 king bed), breakfast included\n3 nights AUD 331.85, charged on 19 Jan\nFree cancellation until 21 Jan; airport transfer booked',sub:'Nangang, Taipei · 3 nights',dates:'24–27 Jan',addr:'No. 528, Sec. 7, Zhongxiao E. Rd, Nangang, Taipei',get:'Taoyuan Airport: transfer booked, about 1 hour',cin:'See confirmation',cout:'See confirmation',notes:'Luggage storage, bathtub, free Wi-Fi.'},
+  yue:{book:'已訂好 ✓\n高級雙人房（1 張特大床），包早餐\n3 晚 AUD 331.85，1/19 扣錢\n1/21 前免費取消；已預約機場接送',sub:'台北南港 · 3 晚',dates:'1/24–1/27',addr:'台北市南港區忠孝東路 7 段 528 號',get:'桃園機場：已預約機場接送，大約 1 個鐘',cin:'跟確認信',cout:'跟確認信',notes:'有行李寄存、浴缸、免費 Wi-Fi。'}}];
 const COST={paid:[
  [['洛碁大飯店南港館 1/24–27','Green World NanGang 24–27 Jan','洛碁大飯店南港館 1/24–27'],['3 晚含早餐 · 1/19 扣款','3 nights with breakfast · charged 19 Jan','3 晚包早餐 · 1/19 扣錢'],331.85],
  [['哈利波特影城 1/18','Harry Potter Studio Tour 18 Jan','哈利波特影城 1/18'],['Klook：學生票 46.68＋一般票 61.63','Klook: student 46.68 + adult 61.63','Klook：學生飛 46.68＋普通飛 61.63'],108.31],
@@ -754,11 +758,7 @@ const PREP=[
  ['行李','常備藥、護唇膏、乳液','日本冬天很乾'],
  ['前一天','線上報到','VA268（1/10）出發前一天；CX138 在 1/13 起飛前 48 小時內'],
  ['前一天','充電、確認天氣預報','看墨爾本和東京一週預報，調整衣服'],
- ['錢','港幣現金','金巴票（兩人單程 HK$130）＋賭場預算 HK$500–1,000；1/20 出發前在香港 ATM 領'],
- {name:'洛碁大飯店南港館 Green World NanGang',map:'Green World NanGang Taipei',icon:'city',
-  zh:{book:'已訂好 ✓\n高級雙人房（1 張特大床），含早餐\n3 晚 AUD 331.85，1/19 扣款\n1/21 前可免費取消；已預約機場接送',sub:'台北南港 · 3 晚',dates:'1/24–1/27',addr:'台北市南港區忠孝東路 7 段 528 號',get:'桃園機場：已預約機場接送，約 1 小時',cin:'依確認信',cout:'依確認信',notes:'有行李寄存、浴缸、免費 Wi-Fi。'},
-  en:{book:'Booked ✓\nDouble Superior Room (1 king bed), breakfast included\n3 nights AUD 331.85, charged on 19 Jan\nFree cancellation until 21 Jan; airport transfer booked',sub:'Nangang, Taipei · 3 nights',dates:'24–27 Jan',addr:'No. 528, Sec. 7, Zhongxiao E. Rd, Nangang, Taipei',get:'Taoyuan Airport: transfer booked, about 1 hour',cin:'See confirmation',cout:'See confirmation',notes:'Luggage storage, bathtub, free Wi-Fi.'},
-  yue:{book:'已訂好 ✓\n高級雙人房（1 張特大床），包早餐\n3 晚 AUD 331.85，1/19 扣錢\n1/21 前免費取消；已預約機場接送',sub:'台北南港 · 3 晚',dates:'1/24–1/27',addr:'台北市南港區忠孝東路 7 段 528 號',get:'桃園機場：已預約機場接送，大約 1 個鐘',cin:'跟確認信',cout:'跟確認信',notes:'有行李寄存、浴缸、免費 Wi-Fi。'}}
+ ['錢','港幣現金','金巴票（兩人單程 HK$130）＋賭場預算 HK$500–1,000；1/20 出發前在香港 ATM 領']
 ];
 function renderTodo(){
  const on=i=>store['c'+i]??CHECK[i][0]==='已訂';const done=CHECK.filter((c,i)=>on(i)).length;
